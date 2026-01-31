@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>👑 PHYSICS KING • Cô Nhung Cute</title>
+
+  <!-- ✅ 1 FONT DUY NHẤT (đẹp, rõ, hỗ trợ tiếng Việt tốt) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ✅ MathJax (hiển thị công thức chuẩn kiểu MathType) -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(','\\)'], ['$', '$']],
+        displayMath: [['\\[','\\]'], ['$$','$$']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script','noscript','style','textarea','pre','code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root{
+      --bg1:#0b1020; --bg2:#111a33;
+      --text:#eaf0ff; --muted:#b9c6ff;
+      --gold:#ffd36a; --green:#39d98a; --red:#ff5c7a; --blue:#6aa8ff;
+      --shadow: 0 18px 40px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+
+    /* ✅ KHÓA 1 FONT DUY NHẤT CHO TOÀN GAME */
+    html, body, button, input, textarea {
+      font-family: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body{
+      margin:0;
+      color:var(--text);
+      min-height:100vh;
+      background:
+        radial-gradient(1200px 700px at 10% 0%, #1b2b77 0%, transparent 55%),
+        radial-gradient(900px 600px at 100% 10%, #7a1d6e 0%, transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow:hidden;
+    }
+
+    .stars{
+      position:fixed; inset:0; pointer-events:none; opacity:.32;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent 60%),
+        radial-gradient(1px 1px at 120px 80px, #fff, transparent 60%),
+        radial-gradient(1px 1px at 220px 140px, #fff, transparent 60%),
+        radial-gradient(2px 2px at 320px 40px, #fff, transparent 60%),
+        radial-gradient(1px 1px at 520px 220px, #fff, transparent 60%),
+        radial-gradient(1px 1px at 740px 120px, #fff, transparent 60%),
+        radial-gradient(2px 2px at 920px 240px, #fff, transparent 60%);
+      background-size: 1000px 500px;
+      animation: drift 18s linear infinite;
+    }
+    @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-150px,80px,0)}}
+
+    /* ===== TikTok 9:16 frame ===== */
+    .stage{
+      height:100vh; width:100vw;
+      display:grid; place-items:center;
+      padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+    }
+    .phone{
+      height: min(100vh, 980px);
+      width: calc(min(100vh, 980px) * 9 / 16);
+      max-width: 100vw;
+      border-radius: 34px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: linear-gradient(180deg, rgba(15,23,48,.70), rgba(15,23,48,.40));
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+    }
+    .safe{
+      position:absolute; inset: 22px;
+      display:flex; flex-direction:column;
+      gap:14px;
+    }
+
+    .header{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:14px 14px;
+      border-radius: 22px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+    }
+    .brand{display:flex; gap:12px; align-items:center;}
+    .logo{
+      width:48px; height:48px; border-radius:18px;
+      background:
+        radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,.1) 55%),
+        linear-gradient(135deg, #ffcc66, #ff5ad6);
+      display:grid; place-items:center; font-size:24px;
+      box-shadow:0 12px 28px rgba(255, 93, 214,.22);
+      flex:0 0 auto;
+    }
+    .title h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:.6px;
+      font-weight:800;
+    }
+    .title .sub{
+      margin-top:2px;
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.25
+    }
+    .miniRow{display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+    .pill{
+      padding:10px 12px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:999px;
+      background:rgba(15,23,48,.55);
+      font-size:12px; color:var(--muted);
+      display:flex; gap:8px; align-items:center;
+      white-space:nowrap;
+    }
+    .pill strong{color:var(--text); font-weight:800}
+
+    .btn{
+      border:none; cursor:pointer;
+      padding:11px 12px;
+      border-radius:16px;
+      font-weight:800;
+      color:#0b1020;
+      background:linear-gradient(135deg, var(--gold), #ff8bd8);
+      box-shadow:0 12px 30px rgba(255, 211, 106,.16);
+      transition: transform .08s ease;
+      white-space:nowrap;
+    }
+    .btn:active{transform: translateY(1px) scale(.99)}
+    .btn.secondary{
+      color:var(--text);
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:none;
+      font-weight:700;
+    }
+    .btn:disabled{opacity:.55; cursor:not-allowed}
+
+    .meta{
+      padding:12px 14px;
+      border-radius: 22px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.16);
+    }
+    .big{font-weight:800; letter-spacing:.2px; font-size:18px}
+    .kicker{font-size:12px; color:var(--muted); margin-top:3px}
+
+    .progress{
+      margin-top:10px;
+      height:12px; width:100%;
+      background:rgba(255,255,255,.08);
+      border-radius:999px; overflow:hidden;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg, #6aa8ff, #39d98a, #ffd36a, #ff5ad6);
+      transition: width .25s ease;
+    }
+
+    .timerRow{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; flex-wrap:wrap}
+    .timer{
+      display:flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border-radius:18px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      min-width: 220px;
+    }
+    .timer .dot{
+      width:10px; height:10px; border-radius:999px;
+      background:var(--gold);
+      box-shadow:0 0 0 6px rgba(255,211,106,.12);
+      animation: pulse 1.1s ease-in-out infinite;
+    }
+    @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.65}}
+    .timer .t{font-variant-numeric: tabular-nums; font-weight:800; letter-spacing:.6px; font-size:18px}
+
+    .qcard{
+      flex:1 1 auto;
+      padding:14px 14px 16px;
+      border-radius: 26px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      overflow:auto;
+    }
+    .qTop{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      margin-bottom:10px;
+    }
+    .qType{font-weight:800; font-size:16px}
+    .qText{
+      font-size: clamp(22px, 2.4vh, 28px);
+      line-height:1.32;
+      margin:10px 0 12px;
+      font-weight:800;
+      letter-spacing: .2px;
+      white-space: pre-line;
+    }
+    .hint{font-size:12px; color:var(--muted); margin-top:4px}
+
+    .options{display:grid; gap:10px; margin-top:12px}
+    .opt{
+      width:100%;
+      text-align:left;
+      padding:14px 14px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.07);
+      color:var(--text);
+      cursor:pointer;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      display:flex; gap:12px; align-items:flex-start;
+      font-size:18px;
+      font-weight:700;
+      letter-spacing:.1px;
+    }
+    .opt:hover{background:rgba(255,255,255,.10)}
+    .opt:active{transform: translateY(1px)}
+    .badge{
+      width:34px; height:34px; border-radius:14px;
+      display:grid; place-items:center;
+      background:rgba(106,168,255,.16);
+      border:1px solid rgba(106,168,255,.35);
+      color:var(--blue);
+      font-weight:800;
+      flex:0 0 auto;
+    }
+    .opt.correct{border-color: rgba(57,217,138,.55); background: rgba(57,217,138,.14)}
+    .opt.wrong{border-color: rgba(255,92,122,.55); background: rgba(255,92,122,.12)}
+
+    .explain{
+      margin-top:14px;
+      padding:12px 12px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      display:none;
+      font-size:16px;
+      font-weight:600;
+      letter-spacing:.1px;
+    }
+    .explain.show{display:block}
+    .explain .label{font-size:12px; color:var(--muted); margin-bottom:6px; font-weight:600}
+    .explain .ans{font-weight:800; color:var(--gold)}
+    .explain .why{white-space: pre-line; margin-top:6px; color:var(--text); opacity:.92; line-height:1.45}
+
+    .wordbank, .sentence{
+      display:flex; flex-wrap:wrap; gap:10px;
+      padding:12px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      min-height:70px;
+    }
+    .token{
+      padding:10px 12px;
+      border-radius:16px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.14);
+      cursor:grab; user-select:none;
+      font-weight:800;
+      font-size:16px;
+    }
+    .token:active{cursor:grabbing}
+
+    .submitRow{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
+    input.num{
+      width:min(260px, 100%);
+      padding:14px 14px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.07);
+      color:var(--text);
+      font-size:22px;
+      font-weight:800;
+      letter-spacing:2px;
+      outline:none;
+    }
+
+    .bottom{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between;
+      padding:12px 14px;
+      border-radius: 22px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.16);
+    }
+
+    .qWrap{
+      display:flex;
+      flex-direction: column;   /* ảnh nằm trên */
+      gap:12px;
+    }
+
+    .qImg{
+      width:100%;
+      max-height:280px;
+      object-fit: contain;      /* không cắt */
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      padding:8px;
+      display:none;
+    }
+    .qImg.show{ display:block; }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%);
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(15,23,48,.78);
+      box-shadow:var(--shadow);
+      color:var(--text);
+      display:none;
+      max-width:min(720px, calc(100% - 28px));
+      font-size:14px;
+      z-index:50;
+      font-weight:600;
+    }
+    .toast.show{display:block}
+    .toast b{color:var(--gold)}
+
+    @media (max-aspect-ratio: 9/16){
+      .phone{
+        width: min(100vw, 540px);
+        height: calc(min(100vw, 540px) * 16 / 9);
+        max-height: 100vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars"></div>
+
+  <div class="stage">
+    <div class="phone">
+      <div class="safe">
+
+        <div class="header">
+          <div class="brand">
+            <div class="logo">👑</div>
+            <div class="title">
+              <h1>PHYSICS KING</h1>
+              <div class="sub"> Bài 18 - Ứng dụng hiện tượng cảm ứng điện từ  • Cô Nhung Cute • 0972.46.48.52 • conhungcute.com</div>
+            </div>
+          </div>
+
+          <div class="miniRow">
+            <div class="pill">Phần <strong id="partLabel">—</strong></div>
+            <div class="pill">Câu <strong id="qLabel">—</strong></div>
+            <div class="pill">Điểm <strong id="scoreLabel">0</strong></div>
+          </div>
+        </div>
+
+        <div class="meta">
+          <div class="big" id="stageTitle">Sẵn sàng lên ngôi 👑</div>
+          <div class="kicker" id="qType">Nhấn Bắt đầu để chơi</div>
+
+          <div class="progress"><div class="bar" id="bar"></div></div>
+
+          <div class="timerRow">
+            <div class="timer">
+              <div class="dot"></div>
+              <div>
+                <div style="font-size:12px;color:var(--muted); font-weight:600;">Thời gian đọc câu hỏi</div>
+                <div class="t"><span id="readTime">10</span>s</div>
+              </div>
+            </div>
+
+            <button class="btn secondary" id="skipReadBtn">B&#7887; &#273;&#7885;c</button>
+          </div>
+        </div>
+
+        <div class="qcard" id="questionArea">
+          <div class="qTop">
+            <div class="qType">Câu hỏi</div>
+            <button class="btn secondary" id="soundBtn">🔊 ON</button>
+          </div>
+
+          <div class="qWrap">
+            <div class="qText" id="qText">...</div>
+            <img id="qImg" class="qImg" alt="minh hoạ" />
+          </div>
+
+          <div id="dynamic"></div>
+
+          <div class="explain" id="explain">
+            <div class="label">Đáp án đúng: <span class="ans" id="ansText">—</span></div>
+            <div class="why" id="whyText">—</div>
+
+            <div class="submitRow" style="margin-top:12px">
+              <button class="btn" id="continueBtn" disabled>➡️ Tiếp tục</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom">
+          <button class="btn" id="startBtn" style="flex:1">▶ Bắt đầu</button>
+          <button class="btn secondary" id="restartBtn">↻ Chơi lại</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /***********************
+     * ÂM THANH (offline)
+     * assets/timer.mp3
+     * assets/correct.mp3
+     * assets/wrong.mp3
+     ***********************/
+    const audio = {
+      enabled: true,
+      timer: new Audio("assets/timer.mp3"),
+      correct: new Audio("assets/correct.mp3"),
+      wrong: new Audio("assets/wrong.mp3"),
+    };
+    audio.timer.loop = true;
+    audio.timer.volume = 0.35;
+    audio.correct.volume = 0.70;
+    audio.wrong.volume = 0.70;
+
+    function playSound(aud){
+      if(!audio.enabled) return;
+      try{ aud.currentTime = 0; aud.play(); }catch(e){}
+    }
+    function stopSound(aud){
+      try{ aud.pause(); aud.currentTime = 0; }catch(e){}
+    }
+
+    /***********************
+     * MathJax render (MathType-style)
+     ***********************/
+    function renderMath(root = document){
+      if(window.MathJax && MathJax.typesetPromise){
+        return MathJax.typesetPromise([root]).catch(()=>{});
+      }
+      return Promise.resolve();
+    }
+
+    /***********************
+     * NGÂN HÀNG CÂU HỎI: Bài 16 - Lực tương tác
+     * Lưu ý: công thức nên viết dạng LaTeX, bọc \\( ... \\) hoặc \\[ ... \\]
+     ***********************/
+    const GAME = {
+      readSeconds: 10,
+      parts: [
+        // =========================
+        // PHẦN 1: TRẮC NGHIỆM 4 LỰA CHỌN (BÀI 18)
+        // =========================
+        {
+          name: "Phần 1",
+          type: "Trắc nghiệm 4 lựa chọn",
+          questions: [
+            {
+              q: "Máy biến áp hoạt động dựa trên hiện tượng nào?",
+              img: "assets/bai18/1.jpg",
+              options: [
+                "Cọ xát nhiễm điện",
+                "Cảm ứng điện từ",
+                "Phóng điện trong chất khí",
+                "Nhiệt điện"
+              ],
+              answerIndex: 1,
+              explain:
+                "Máy biến áp hoạt động dựa trên hiện tượng cảm ứng điện từ: từ thông biến thiên trong lõi → gây suất điện động cảm ứng ở cuộn dây."
+            },
+            {
+              q: "Trong máy biến áp, cuộn dây nối với nguồn điện xoay chiều gọi là:",
+              img: "assets/bai18/2.jpg",
+              options: ["Cuộn thứ cấp", "Cuộn sơ cấp", "Lõi biến áp", "Cuộn cảm ứng"],
+              answerIndex: 1,
+              explain: "Cuộn sơ cấp nối với nguồn xoay chiều; cuộn thứ cấp nối tải."
+            },
+            {
+              q: "Hệ thức đúng của máy biến áp lí tưởng là:",
+              img: "assets/bai18/3.jpg",
+              options: [
+                "\\(\\dfrac{U_1}{U_2}=\\dfrac{N_2}{N_1}\\)",
+                "\\(\\dfrac{U_1}{U_2}=\\dfrac{N_1}{N_2}\\)",
+                "\\(\\dfrac{U_1}{U_2}=\\dfrac{I_1}{I_2}\\)",
+                "\\(U_1U_2=N_1N_2\\)"
+              ],
+              answerIndex: 1,
+              explain:
+                "Máy biến áp lí tưởng: \\(\\dfrac{U_1}{U_2}=\\dfrac{N_1}{N_2}\\)."
+            },
+            {
+              q: "Sạc điện thoại không dây hoạt động tương tự như:",
+              img: "assets/bai18/4.jpg",
+              options: [
+                "Máy phát điện một chiều",
+                "Máy biến áp",
+                "Pin mặt trời",
+                "Điện phân"
+              ],
+              answerIndex: 1,
+              explain:
+                "Sạc không dây dùng hai cuộn dây (phát–thu) tạo cảm ứng điện từ tương tự máy biến áp."
+            },
+            {
+              q: "Dòng điện Foucault xuất hiện khi:",
+              img: "assets/bai18/5.jpg",
+              options: [
+                "Vật dẫn đứng yên trong từ trường không đổi",
+                "Từ thông qua khối vật dẫn thay đổi theo thời gian",
+                "Dòng điện chạy trong dây dẫn thẳng dài",
+                "Hai điện tích đặt gần nhau"
+              ],
+              answerIndex: 1,
+              explain:
+                "Dòng điện Foucault xuất hiện trong khối vật dẫn khi từ trường/từ thông biến thiên theo thời gian."
+            }
+          ]
+        },
+
+        // =========================
+        // PHẦN 2: ĐÚNG / SAI
+        // =========================
+        {
+          name: "Phần 2",
+          type: "Đúng / Sai",
+          questions: [
+            {
+              q: "Trong máy biến áp, dòng điện xoay chiều chạy ở cuộn sơ cấp làm từ thông trong lõi biến thiên và gây suất điện động cảm ứng ở cuộn thứ cấp.",
+              img: "assets/bai18/6.jpg",
+              answerTF: true,
+              explain: "Đúng theo nguyên lí cảm ứng điện từ của máy biến áp."
+            },
+            {
+              q: "Lõi biến áp thường làm bằng đồng để dẫn điện tốt, giúp tăng hiệu suất.",
+              img: "assets/bai18/7.jpg",
+              answerTF: false,
+              explain:
+                "Lõi biến áp thường làm bằng thép kĩ thuật điện ghép lá (silicon) để dẫn từ tốt và giảm dòng Foucault."
+            },
+            {
+              q: "Trong máy biến áp lí tưởng, nếu tăng áp (\\(U_2>U_1\\)) thì số vòng dây thứ cấp phải lớn hơn số vòng dây sơ cấp (\\(N_2>N_1\\)).",
+              img: "assets/bai18/8.jpg",
+              answerTF: true,
+              explain: "Vì \\(\\dfrac{U_2}{U_1}=\\dfrac{N_2}{N_1\\ }\\)."
+            },
+            {
+              q: "Dòng điện Foucault luôn có lợi nên người ta luôn muốn tăng dòng điện Foucault trong lõi biến áp.",
+              img: "assets/bai18/9.jpg",
+              answerTF: false,
+              explain:
+                "Trong lõi biến áp, dòng Foucault gây tỏa nhiệt làm hao phí điện năng nên cần giảm (ghép lá, dùng thép silicon)."
+            },
+            {
+              q: "Đàn ghi-ta điện thu âm dựa trên hiện tượng cảm ứng điện từ giữa dây đàn (vật liệu sắt) và cuộn dây thu.",
+              img: "assets/bai18/10.jpg",
+              answerTF: true,
+              explain:
+                "Dây đàn dao động làm biến thiên từ thông qua cuộn dây → xuất hiện tín hiệu điện đưa tới bộ khuếch đại."
+            }
+          ]
+        },
+
+        // =========================
+        // PHẦN 3: SẮP XẾP TỪ CÓ NGHĨA
+        // =========================
+        {
+          name: "Phần 3",
+          type: "Sắp xếp từ có nghĩa",
+          questions: [
+            {
+              q: "Sắp xếp để được mô tả đúng về nguyên lí máy biến áp.",
+              img: "assets/bai18/11.jpg",
+              words: [
+                "Dòng", "điện", "xoay", "chiều", "ở", "cuộn", "sơ", "cấp",
+                "tạo", "ra", "từ", "thông", "biến", "thiên", "trong", "lõi,",
+                "gây", "suất", "điện", "động", "cảm", "ứng", "ở", "cuộn", "thứ", "cấp."
+              ],
+              answerSentence:
+                "Dòng điện xoay chiều ở cuộn sơ cấp tạo ra từ thông biến thiên trong lõi, gây suất điện động cảm ứng ở cuộn thứ cấp.",
+              explain: "Đúng nguyên lí hoạt động máy biến áp."
+            },
+            {
+              q: "Sắp xếp để được hệ thức đúng của máy biến áp lí tưởng.",
+              img: "assets/bai18/12.jpg",
+              words: ["U1", "/", "U2", "=", "N1", "/", "N2"],
+              answerSentence: "U1/U2 = N1/N2",
+              explain: "Máy biến áp lí tưởng: \\(\\dfrac{U_1}{U_2}=\\dfrac{N_1}{N_2}\\)."
+            },
+            {
+              q: "Sắp xếp để được nhận xét đúng về sạc không dây.",
+              img: "assets/bai18/13.jpg",
+              words: [
+                "Sạc", "không", "dây", "hoạt", "động", "tương", "tự",
+                "như", "máy", "biến", "áp", "nhờ", "cảm", "ứng", "điện", "từ."
+              ],
+              answerSentence:
+                "Sạc không dây hoạt động tương tự như máy biến áp nhờ cảm ứng điện từ.",
+              explain: "Hai cuộn dây phát–thu tạo cảm ứng."
+            },
+            {
+              q: "Sắp xếp để được phát biểu đúng về dòng điện Foucault.",
+              img: "assets/bai18/14.jpg",
+              words: [
+                "Dòng", "điện", "Foucault", "là", "dòng", "điện", "cảm", "ứng",
+                "xuất", "hiện", "trong", "khối", "vật", "dẫn", "khi", "từ", "trường", "biến", "đổi", "theo", "thời", "gian."
+              ],
+              answerSentence:
+                "Dòng điện Foucault là dòng điện cảm ứng xuất hiện trong khối vật dẫn khi từ trường biến đổi theo thời gian.",
+              explain: "Đúng định nghĩa trong phần “Em có biết”."
+            },
+            {
+              q: "Sắp xếp để được kết luận đúng về cách giảm dòng Foucault trong lõi biến áp.",
+              img: "assets/bai18/15.jpg",
+              words: ["Ghép", "lõi", "thành", "nhiều", "lá", "mỏng", "để", "giảm", "dòng", "Foucault."],
+              answerSentence: "Ghép lõi thành nhiều lá mỏng để giảm dòng Foucault.",
+              explain: "Chia nhỏ vòng dòng điện xoáy → giảm hao phí nhiệt."
+            }
+          ]
+        },
+
+        // =========================
+        // PHẦN 4: BÀI TẬP TÍNH TOÁN (NHẬP KẾT QUẢ)
+        // =========================
+        {
+          name: "Phần 4",
+          type: "Bài tập tính toán",
+          questions: [
+            {
+              q:
+                "Một máy biến áp lí tưởng có \\(N_1=500\\) vòng, \\(N_2=100\\) vòng. Điện áp sơ cấp \\(U_1=220\\,V\\). " +
+                "Tính điện áp thứ cấp \\(U_2\\).",
+              img: "assets/bai18/16.jpg",
+              answer: "44 V",
+              explain:
+                "\\(\\dfrac{U_1}{U_2}=\\dfrac{N_1}{N_2}\\Rightarrow U_2=U_1\\dfrac{N_2}{N_1}=220\\cdot\\dfrac{100}{500}=44\\,V\\)."
+            },
+            {
+              q:
+                "Một máy biến áp lí tưởng dùng để tăng áp từ \\(U_1=12\\,V\\) lên \\(U_2=240\\,V\\). Cuộn sơ cấp có \\(N_1=60\\) vòng. " +
+                "Tính số vòng dây cuộn thứ cấp \\(N_2\\).",
+              img: "assets/bai18/17.jpg",
+              answer: "1200 vòng",
+              explain:
+                "\\(\\dfrac{U_1}{U_2}=\\dfrac{N_1}{N_2}\\Rightarrow N_2=N_1\\dfrac{U_2}{U_1}=60\\cdot\\dfrac{240}{12}=1200\\) vòng."
+            },
+            {
+              q:
+                "Máy biến áp lí tưởng: \\(U_1=220\\,V\\), \\(U_2=110\\,V\\). Dòng điện thứ cấp \\(I_2=4\\,A\\). " +
+                "Tính dòng điện sơ cấp \\(I_1\\).",
+              img: "assets/bai18/18.jpg",
+              answer: "2 A",
+              explain:
+                "Máy lí tưởng: \\(U_1I_1=U_2I_2\\Rightarrow I_1=\\dfrac{U_2I_2}{U_1}=\\dfrac{110\\cdot4}{220}=2\\,A\\)."
+            },
+            {
+              q:
+                "Một máy biến áp lí tưởng có \\(N_1=1000\\) vòng, \\(N_2=250\\) vòng. Nếu \\(U_1=220\\,V\\) thì \\(U_2\\) bằng bao nhiêu?",
+              img: "assets/bai18/19.jpg",
+              answer: "55 V",
+              explain:
+                "\\(U_2=U_1\\dfrac{N_2}{N_1}=220\\cdot\\dfrac{250}{1000}=55\\,V\\)."
+            },
+            {
+              q:
+                "Một máy biến áp lí tưởng cấp cho tải ở thứ cấp điện áp \\(U_2=24\\,V\\) và dòng điện \\(I_2=3\\,A\\). " +
+                "Biết \\(U_1=220\\,V\\). Tính công suất thứ cấp \\(P_2\\) và dòng sơ cấp \\(I_1\\).",
+              img: "assets/bai18/20.jpg",
+              answer: "P2 = 72 W; I1 ≈ 0,33 A",
+              explain:
+                "\\(P_2=U_2I_2=24\\cdot3=72\\,W\\). Máy lí tưởng: \\(P_1=P_2\\Rightarrow I_1=\\dfrac{P_1}{U_1}=\\dfrac{72}{220}\\approx0{,}33\\,A\\)."
+            }
+          ]
+        }
+      ]
+    };
+
+
+
+    /***********************
+     * STATE + DOM
+     ***********************/
+    let state = { started:false, partIndex:0, qIndex:0, score:0, lock:false, readLeft: GAME.readSeconds, readingTimerId:null };
+
+    const $ = id => document.getElementById(id);
+    const els = {
+      partLabel:$("partLabel"), qLabel:$("qLabel"), scoreLabel:$("scoreLabel"),
+      stageTitle:$("stageTitle"), qType:$("qType"), qText:$("qText"),
+      dynamic:$("dynamic"), explain:$("explain"), ansText:$("ansText"), whyText:$("whyText"),
+      continueBtn:$("continueBtn"),
+      readTime:$("readTime"), bar:$("bar"), toast:$("toast"),
+      startBtn:$("startBtn"), restartBtn:$("restartBtn"), soundBtn:$("soundBtn"), skipReadBtn:$("skipReadBtn")
+    };
+
+    function toast(msg){
+      els.toast.innerHTML = msg;
+      els.toast.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(()=>els.toast.classList.remove("show"), 2100);
+    }
+
+    function updateHUD(){
+      const part = GAME.parts[state.partIndex];
+      els.partLabel.textContent = part ? `${state.partIndex+1}/4` : "—";
+      els.qLabel.textContent = state.started ? `${state.qIndex+1}/5` : "—";
+      els.scoreLabel.textContent = state.score;
+      els.readTime.textContent = state.readLeft;
+    }
+
+    function updateProgress(){
+      const total = 20;
+      const done = state.started ? (state.partIndex*5 + state.qIndex) : 0;
+      els.bar.style.width = Math.round((done/total)*100) + "%";
+    }
+
+    function hideExplain(){
+      els.explain.classList.remove("show");
+      if(els.continueBtn){
+        els.continueBtn.disabled = true;
+        els.continueBtn.onclick = null;
+      }
+    }
+
+    function waitForContinue(){
+      if(!els.continueBtn) return;
+      els.continueBtn.disabled = false;
+      els.continueBtn.onclick = () => {
+        els.continueBtn.disabled = true;
+        nextQuestion();
+      };
+    }
+
+    function showExplain(ans, why){
+      // ✅ dùng innerHTML để MathJax render
+      els.ansText.innerHTML = ans;
+      els.whyText.innerHTML = why;
+      els.explain.classList.add("show");
+      waitForContinue();
+      renderMath(els.explain);
+    }
+
+    /***********************
+     * TIMER READ
+     ***********************/
+    function stopReading(){
+      if(state.readingTimerId){
+        clearInterval(state.readingTimerId);
+        state.readingTimerId = null;
+      }
+      stopSound(audio.timer);
+      state.readLeft = 0;
+      updateHUD();
+    }
+
+    function startReading(seconds){
+      stopReading();
+      state.readLeft = seconds;
+      updateHUD();
+      playSound(audio.timer);
+
+      state.readingTimerId = setInterval(()=>{
+        state.readLeft--;
+        if(state.readLeft < 0) state.readLeft = 0;
+        els.readTime.textContent = state.readLeft;
+
+        if(state.readLeft === 0){
+          stopReading();
+          toast("⏳ Hết thời gian đọc! Trả lời thôi.");
+        }
+      }, 1000);
+    }
+
+    function canAnswerNow(){
+      return state.readLeft === 0 && !state.lock;
+    }
+
+    /***********************
+     * NAV
+     ***********************/
+    function loadQuestion(){
+      hideExplain();
+      state.lock = false;
+      els.dynamic.innerHTML = "";
+
+      const part = GAME.parts[state.partIndex];
+      const qObj = part.questions[state.qIndex];
+
+      els.stageTitle.textContent = `${part.name}: ${part.type}`;
+      els.qType.textContent = part.type;
+
+      // ✅ dùng innerHTML để hiển thị công thức LaTeX
+      els.qText.innerHTML = qObj.q;
+
+      // ===== HIỂN THỊ ẢNH MINH HOẠ (NẾU CÓ) =====
+      const qImg = document.getElementById("qImg");
+      if(qObj.img){
+        qImg.src = qObj.img;
+        qImg.classList.add("show");
+      }else{
+        qImg.removeAttribute("src");
+        qImg.classList.remove("show");
+      }
+
+      updateHUD();
+      updateProgress();
+      startReading(GAME.readSeconds);
+
+      if(state.partIndex === 0) renderMCQ(qObj);
+      if(state.partIndex === 1) renderTF(qObj);
+      if(state.partIndex === 2) renderArrange(qObj);
+      if(state.partIndex === 3) renderFill4(qObj);
+
+      // ✅ render MathJax cho toàn bộ vùng câu hỏi
+      renderMath(document.getElementById("questionArea"));
+    }
+
+    function nextQuestion(){
+      hideExplain();
+      const lastQ = state.qIndex === 4;
+      const lastP = state.partIndex === 3;
+
+      if(lastQ){
+        if(lastP) return finishGame();
+        state.partIndex++;
+        state.qIndex = 0;
+      }else{
+        state.qIndex++;
+      }
+      loadQuestion();
+    }
+
+    function finishGame(){
+      stopReading();
+      els.bar.style.width = "100%";
+      els.qType.textContent = "Hoàn thành!";
+      els.qText.innerHTML = `🎉 Hoàn thành!<br>Tổng điểm: <b style="color:var(--gold)">${state.score}</b> / 20`;
+      els.dynamic.innerHTML = "";
+      hideExplain();
+      toast(`👑 Kết thúc! Điểm: <b>${state.score}</b>/20`);
+      renderMath(document.getElementById("questionArea"));
+    }
+
+    function startGame(){
+      state.started = true;
+      state.partIndex = 0;
+      state.qIndex = 0;
+      state.score = 0;
+      els.scoreLabel.textContent = "0";
+      loadQuestion();
+      toast("👑 Bắt đầu! Lên ngôi thôi!");
+    }
+
+    function resetGame(){
+      stopReading();
+      state = { started:false, partIndex:0, qIndex:0, score:0, lock:false, readLeft: GAME.readSeconds, readingTimerId:null };
+      els.stageTitle.textContent = "Sẵn sàng lên ngôi 👑";
+      els.qType.textContent = "Nhấn Bắt đầu để chơi";
+      els.qText.innerHTML = "Nhấn <b>Bắt đầu</b> ở dưới để bắt đầu.";
+      els.dynamic.innerHTML = "";
+      hideExplain();
+      updateHUD();
+      updateProgress();
+      renderMath(document.getElementById("questionArea"));
+    }
+
+    /***********************
+     * PART RENDERERS
+     ***********************/
+    function renderMCQ(qObj){
+      const note = document.createElement("div");
+      note.className = "hint";
+      note.textContent = "Luật: Chọn sai được chọn lại (giải thích chỉ hiện khi chọn đúng).";
+      els.dynamic.appendChild(note);
+
+      const wrap = document.createElement("div");
+      wrap.className = "options";
+
+      qObj.options.forEach((txt, idx)=>{
+        const btn = document.createElement("button");
+        btn.className = "opt";
+
+        // ✅ txt có thể chứa LaTeX => dùng innerHTML
+        btn.innerHTML = `<div class="badge">${String.fromCharCode(65+idx)}</div><div>${txt}</div>`;
+
+        btn.onclick = ()=>{
+          if(!canAnswerNow()) return toast("⏳ Đang đọc câu hỏi...");
+          if(state.lock) return;
+
+          if(idx === qObj.answerIndex){
+            btn.classList.add("correct");
+            playSound(audio.correct);
+            state.score++;
+            els.scoreLabel.textContent = state.score;
+
+            state.lock = true;
+            toast("✅ Đúng! +1 điểm");
+            showExplain(qObj.options[qObj.answerIndex], qObj.explain);
+          }else{
+            btn.classList.add("wrong");
+            playSound(audio.wrong);
+            toast("❌ Sai rồi! Chọn lại nhé.");
+          }
+        };
+
+        wrap.appendChild(btn);
+      });
+
+      els.dynamic.appendChild(wrap);
+      renderMath(els.dynamic);
+    }
+
+    function renderTF(qObj){
+      const note = document.createElement("div");
+      note.className = "hint";
+      note.textContent = "Luật: Chọn 1 lần. Trả lời xong sẽ hiện đáp án & giải thích. (Bấm Tiếp tục để qua câu)";
+      els.dynamic.appendChild(note);
+
+      const wrap = document.createElement("div");
+      wrap.className = "options";
+
+      const mk = (label, val) => {
+        const btn = document.createElement("button");
+        btn.className = "opt";
+        btn.innerHTML = `<div class="badge">${label}</div><div>${label==="Đ"?"Đúng":"Sai"}</div>`;
+        btn.onclick = ()=>{
+          if(!canAnswerNow()) return toast("⏳ Đang đọc câu hỏi...");
+          if(state.lock) return;
+          state.lock = true;
+
+          const ok = (val === qObj.answerTF);
+          if(ok){
+            btn.classList.add("correct");
+            playSound(audio.correct);
+            state.score++;
+            els.scoreLabel.textContent = state.score;
+            toast("✅ Đúng! +1 điểm");
+          }else{
+            btn.classList.add("wrong");
+            playSound(audio.wrong);
+            toast("❌ Sai!");
+          }
+          showExplain(qObj.answerTF ? "Đúng" : "Sai", qObj.explain);
+        };
+        return btn;
+      };
+
+      wrap.appendChild(mk("Đ", true));
+      wrap.appendChild(mk("S", false));
+      els.dynamic.appendChild(wrap);
+      renderMath(els.dynamic);
+    }
+
+    function shuffle(arr){
+      const a = arr.slice();
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]] = [a[j],a[i]];
+      }
+      return a;
+    }
+    function normalize(s){
+      return (s||"")
+        .toLowerCase()
+        .replace(/\s+/g," ")
+        .replace(/\s+([,.;!?])/g,"$1")
+        .trim();
+    }
+
+    function renderArrange(qObj){
+      const note = document.createElement("div");
+      note.className = "hint";
+      note.textContent = "Kéo thả từ để tạo câu đúng rồi nhấn Nộp. (Sau đó bấm Tiếp tục)";
+      els.dynamic.appendChild(note);
+
+      const sentenceLabel = document.createElement("div");
+      sentenceLabel.className = "hint";
+      sentenceLabel.textContent = "Câu của bạn:";
+      const sentence = document.createElement("div");
+      sentence.className = "sentence";
+      sentence.id = "sentence";
+
+      const bankLabel = document.createElement("div");
+      bankLabel.className = "hint";
+      bankLabel.textContent = "Ngân hàng từ:";
+      const wordbank = document.createElement("div");
+      wordbank.className = "wordbank";
+      wordbank.id = "wordbank";
+
+      function makeToken(text){
+        const el = document.createElement("div");
+        el.className = "token";
+        el.textContent = text;
+        el.draggable = true;
+        el.addEventListener("dragstart", (e)=>{
+          e.dataTransfer.setData("text/plain", text);
+          e.dataTransfer.effectAllowed = "move";
+        });
+        return el;
+      }
+
+      shuffle(qObj.words).forEach(w=>wordbank.appendChild(makeToken(w)));
+
+      function allowDrop(zone){
+        zone.addEventListener("dragover",(e)=>{e.preventDefault(); e.dataTransfer.dropEffect="move";});
+        zone.addEventListener("drop",(e)=>{
+          e.preventDefault();
+          if(!canAnswerNow()) return toast("⏳ Đang đọc câu hỏi...");
+          if(state.lock) return;
+          const w = e.dataTransfer.getData("text/plain");
+          const all = [...document.querySelectorAll(".token")];
+          const token = all.find(t=>t.textContent===w && t.parentElement!==zone);
+          if(token) zone.appendChild(token);
+        });
+      }
+      allowDrop(wordbank);
+      allowDrop(sentence);
+
+      const submitRow = document.createElement("div");
+      submitRow.className = "submitRow";
+
+      const submitBtn = document.createElement("button");
+      submitBtn.className = "btn";
+      submitBtn.textContent = "✅ Nộp";
+      submitBtn.onclick = ()=>{
+        if(!canAnswerNow()) return toast("⏳ Đang đọc câu hỏi...");
+        if(state.lock) return;
+        state.lock = true;
+
+        const words = [...sentence.querySelectorAll(".token")].map(t=>t.textContent);
+        const userSentence = words.join(" ").replace(/\s+([,.;!?])/g, "$1");
+        const target = qObj.answerSentence.trim();
+
+        const ok = normalize(userSentence) === normalize(target);
+        if(ok){
+          playSound(audio.correct);
+          state.score++;
+          els.scoreLabel.textContent = state.score;
+          toast("✅ Đúng! +1 điểm");
+        }else{
+          playSound(audio.wrong);
+          toast("❌ Chưa đúng!");
+        }
+
+        showExplain(target, qObj.explain);
+      };
+
+      const resetBtn = document.createElement("button");
+      resetBtn.className = "btn secondary";
+      resetBtn.textContent = "↺ Làm lại";
+      resetBtn.onclick = ()=>{
+        if(state.lock) return;
+        [...sentence.querySelectorAll(".token")].forEach(t=>wordbank.appendChild(t));
+      };
+
+      submitRow.appendChild(submitBtn);
+      submitRow.appendChild(resetBtn);
+
+      els.dynamic.appendChild(sentenceLabel);
+      els.dynamic.appendChild(sentence);
+      els.dynamic.appendChild(bankLabel);
+      els.dynamic.appendChild(wordbank);
+      els.dynamic.appendChild(submitRow);
+
+      renderMath(els.dynamic);
+    }
+
+    function renderFill4(qObj){
+      const note = document.createElement("div");
+      note.className = "hint";
+      note.textContent = "Nhập đúng 4 kí tự (ví dụ: 0001, 0002, 9999...). (Sau đó bấm Tiếp tục)";
+      els.dynamic.appendChild(note);
+
+      const row = document.createElement("div");
+      row.className = "submitRow";
+
+      const input = document.createElement("input");
+      input.className = "num";
+      input.maxLength = 4;
+      input.placeholder = "____";
+      input.inputMode = "numeric";
+      input.addEventListener("input", ()=>{
+        input.value = input.value.replace(/[^\d.]/g,"").slice(0,4);
+      });
+
+      const submitBtn = document.createElement("button");
+      submitBtn.className = "btn";
+      submitBtn.textContent = "✅ Nộp";
+      submitBtn.onclick = ()=>{
+        if(!canAnswerNow()) return toast("⏳ Đang đọc câu hỏi...");
+        if(state.lock) return;
+
+        const v = input.value.trim();
+        if(v.length !== 4) return toast("⚠️ Cần nhập đúng <b>4 kí tự</b>.");
+
+        state.lock = true;
+        const ok = (v === qObj.answer4);
+        if(ok){
+          playSound(audio.correct);
+          state.score++;
+          els.scoreLabel.textContent = state.score;
+          toast("✅ Đúng! +1 điểm");
+        }else{
+          playSound(audio.wrong);
+          toast("❌ Sai!");
+        }
+
+        showExplain(qObj.answer4, qObj.explain);
+      };
+
+      row.appendChild(input);
+      row.appendChild(submitBtn);
+      els.dynamic.appendChild(row);
+
+      renderMath(els.dynamic);
+    }
+
+    /***********************
+     * BUTTONS
+     ***********************/
+    els.startBtn.onclick = ()=>{ if(!state.started) startGame(); else toast("Game đang chạy rồi."); };
+    els.restartBtn.onclick = ()=>{ resetGame(); toast("↻ Đã đặt lại game."); };
+    els.skipReadBtn.onclick = ()=>{ if(!state.started) return; stopReading(); toast("⏩ Đã bỏ thời gian đọc."); };
+
+    els.soundBtn.onclick = ()=>{
+      audio.enabled = !audio.enabled;
+      els.soundBtn.textContent = audio.enabled ? "🔊 ON" : "🔇 OFF";
+      if(!audio.enabled) stopSound(audio.timer);
+    };
+
+    // init
+    resetGame();
+  </script>
+</body>
+</html>
