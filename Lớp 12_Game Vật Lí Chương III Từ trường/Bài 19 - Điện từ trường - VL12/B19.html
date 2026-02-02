@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>👑 PHYSICS KING • Cô Nhung Cute</title>
 
-  <!-- ✅ 1 FONT DUY NHẤT (đẹp, rõ, hỗ trợ tiếng Việt tốt) -->
+  <!-- ✅ 1 FONT DUY NHẤT -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- ✅ MathJax (hiển thị công thức chuẩn kiểu MathType) -->
+  <!-- ✅ MathJax -->
   <script>
     window.MathJax = {
       tex: {
@@ -34,7 +34,7 @@
     }
     *{box-sizing:border-box}
 
-    /* ✅ KHÓA 1 FONT DUY NHẤT CHO TOÀN GAME */
+    /* ✅ KHÓA 1 FONT DUY NHẤT */
     html, body, button, input, textarea {
       font-family: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
       font-synthesis: none;
@@ -69,7 +69,7 @@
     }
     @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-150px,80px,0)}}
 
-    /* ===== TikTok 9:16 frame ===== */
+    /* ===== 9:16 frame ===== */
     .stage{
       height:100vh; width:100vw;
       display:grid; place-items:center;
@@ -91,6 +91,7 @@
       position:absolute; inset: 22px;
       display:flex; flex-direction:column;
       gap:14px;
+      min-height:0;
     }
 
     .header{
@@ -100,7 +101,7 @@
       border:1px solid rgba(255,255,255,.12);
       background: rgba(0,0,0,.18);
     }
-    .brand{display:flex; gap:12px; align-items:center;}
+    .brand{display:flex; gap:12px; align-items:center; min-width:0;}
     .logo{
       width:48px; height:48px; border-radius:18px;
       background:
@@ -110,17 +111,25 @@
       box-shadow:0 12px 28px rgba(255, 93, 214,.22);
       flex:0 0 auto;
     }
+    .title{min-width:0;}
     .title h1{
       margin:0;
       font-size:18px;
       letter-spacing:.6px;
       font-weight:800;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
     }
     .title .sub{
       margin-top:2px;
       font-size:12px;
       color:var(--muted);
-      line-height:1.25
+      line-height:1.25;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width: 52vw;
     }
     .miniRow{display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
     .pill{
@@ -196,6 +205,7 @@
     @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.65}}
     .timer .t{font-variant-numeric: tabular-nums; font-weight:800; letter-spacing:.6px; font-size:18px}
 
+    /* ✅ qcard */
     .qcard{
       flex:1 1 auto;
       padding:14px 14px 16px;
@@ -203,6 +213,8 @@
       border:1px solid rgba(255,255,255,.12);
       background: rgba(0,0,0,.18);
       overflow:auto;
+      -webkit-overflow-scrolling: touch;
+      min-height:0;
     }
     .qTop{
       display:flex; align-items:center; justify-content:space-between; gap:10px;
@@ -212,7 +224,7 @@
     .qText{
       font-size: clamp(22px, 2.4vh, 28px);
       line-height:1.32;
-      margin:10px 0 12px;
+      margin:10px 0 8px;
       font-weight:800;
       letter-spacing: .2px;
       white-space: pre-line;
@@ -286,15 +298,15 @@
 
     .submitRow{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
     input.num{
-      width:min(260px, 100%);
+      width:min(320px, 100%);
       padding:14px 14px;
       border-radius:18px;
       border:1px solid rgba(255,255,255,.14);
       background:rgba(255,255,255,.07);
       color:var(--text);
-      font-size:22px;
+      font-size:20px;
       font-weight:800;
-      letter-spacing:2px;
+      letter-spacing:.6px;
       outline:none;
     }
 
@@ -306,23 +318,43 @@
       background: rgba(0,0,0,.16);
     }
 
-    .qWrap{
-      display:flex;
-      flex-direction: column;   /* ảnh nằm trên */
+    /* ✅ qWrap: dùng grid 2 cột (câu hỏi trái, ảnh nhỏ phải) */
+    .qWrap{ margin-bottom:6px; }
+    .qGrid{
+      display:grid;
+      grid-template-columns: 1fr 140px;
       gap:12px;
+      align-items:start;
     }
-
+    .qThumb{
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      border-radius: 16px;
+      padding: 8px;
+      cursor: zoom-in;
+      display:flex;
+      flex-direction: column;
+      gap: 8px;
+    }
     .qImg{
       width:100%;
-      max-height:280px;
-      object-fit: contain;      /* không cắt */
-      border-radius:18px;
-      border:1px solid rgba(255,255,255,.12);
-      background:rgba(255,255,255,.06);
-      padding:8px;
-      display:none;
+      height: 110px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.12);
+      padding: 6px;
+      display:none; /* sẽ show khi có ảnh */
+      cursor: zoom-in;
     }
     .qImg.show{ display:block; }
+    .qThumbHint{
+      font-size: 11px;
+      color: var(--muted);
+      text-align:center;
+      opacity:.9;
+      line-height:1.1;
+    }
 
     .toast{
       position:fixed;
@@ -351,6 +383,154 @@
         max-height: 100vh;
       }
     }
+
+    /* =========================
+       ✅ MOBILE ONE-SCREEN LAYOUT
+       - Nhìn 1 lần: thấy câu hỏi + ảnh nhỏ + 4 đáp án
+       ========================= */
+    @media (max-width: 520px){
+      .safe{ inset: 14px; gap: 10px; }
+
+      .header{ padding: 10px; border-radius: 18px; }
+      .logo{ width: 40px; height: 40px; border-radius: 14px; font-size: 20px; }
+      .title h1{ font-size: 16px; }
+      .title .sub{ display:none; } /* ẩn sub lấy chỗ */
+      .pill{ padding: 8px 10px; font-size: 11px; }
+
+      .meta{ padding: 10px; border-radius: 18px; }
+      .big{ font-size: 16px; }
+      .kicker{ font-size: 11px; }
+      .progress{ height: 10px; margin-top: 8px; }
+
+      .timerRow{ margin-top: 8px; gap: 8px; }
+      .timer{ min-width: 0; flex: 1; padding: 8px 10px; border-radius: 16px; }
+      .timer .t{ font-size: 16px; }
+      #skipReadBtn{ padding: 9px 10px; border-radius: 14px; }
+
+      /* ✅ “1 lần nhìn”: qcard không cuộn, ưu tiên hiển thị đủ */
+     .qcard{
+      padding: 10px 10px 12px;
+      border-radius: 20px;
+      overflow: auto;               /* ✅ cho cuộn để thấy explain + nút tiếp tục */
+      -webkit-overflow-scrolling: touch;
+      display:flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+      .qTop{ margin-bottom: 8px; }
+      .qType{ font-size: 14px; }
+
+      .qGrid{ grid-template-columns: 1fr 124px; gap: 10px; }
+      .qText{
+        font-size: 18px;
+        line-height: 1.25;
+        margin: 6px 0 0;
+      }
+
+      .qThumb{ border-radius: 14px; padding: 6px; gap: 6px; }
+      .qImg{ height: 92px; border-radius: 10px; padding: 4px; }
+      .qThumbHint{ font-size: 10px; }
+
+      .options{ gap: 8px; margin-top: 8px; flex: 1; }
+      .opt{
+        padding: 10px 10px;
+        border-radius: 14px;
+        font-size: 15px;
+        line-height: 1.2;
+      }
+      .badge{ width: 30px; height: 30px; border-radius: 12px; font-size: 13px; }
+      .hint{ font-size: 11px; }
+
+      .bottom{ padding: 10px; border-radius: 18px; gap: 8px; }
+      .btn{ padding: 10px 10px; border-radius: 14px; }
+    }
+
+    /* màn cực nhỏ: ảnh xuống dưới */
+    @media (max-width: 360px){
+      .qGrid{ grid-template-columns: 1fr; }
+      .qImg{ height: 110px; }
+    }
+
+    /* ===== Image Zoom Modal (FIX CLICK CLOSE) ===== */
+  .imgModal{
+    position: fixed;
+    inset: 0;
+    display: none;
+    z-index: 99999;              /* ✅ cao hơn tất cả */
+  }
+  .imgModal.show{ display:block; }
+
+  /* ✅ đảm bảo mọi thứ trong modal nhận pointer */
+  .imgModal,
+  .imgModal *{
+    pointer-events: auto;
+  }
+
+  .imgModal__backdrop{
+    position:absolute; inset:0;
+    background: rgba(0,0,0,.72);
+    backdrop-filter: blur(6px);
+    z-index: 1;
+  }
+
+  .imgModal__panel{
+    position:absolute;
+    inset: 0;
+    display:grid;
+    place-items:center;
+    padding: max(18px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+    z-index: 2;                  /* ✅ trên backdrop */
+  }
+
+  #imgModalImg{
+    max-width: min(980px, 96vw);
+    max-height: 82vh;
+    border-radius: 18px;
+    border:1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,.06);
+    padding: 10px;
+    touch-action: manipulation;
+    cursor: zoom-out;
+  }
+
+  .imgModal__close{
+    position:absolute;
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+    z-index: 3;                  /* ✅ cao nhất */
+    pointer-events: auto;         /* ✅ chắc chắn nhận click */
+
+    border:1px solid rgba(255,255,255,.18);
+    background: rgba(15,23,48,.92);
+    color: var(--text);
+    width:44px; height:44px;
+    border-radius: 14px;
+    font-size:18px;
+    cursor:pointer;
+
+    display:grid;
+    place-items:center;
+  }
+
+  .imgModal__hint{
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align:center;
+    opacity: .9;
+  }
+
+  /* ✅ mặc định: khóa cuộn để nhìn 1 lần */
+  .qcard.locked{
+    overflow: hidden;
+  }
+
+  /* ✅ khi đã chấm: cho cuộn để thấy giải thích + nút */
+  .qcard.unlocked{
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
   </style>
 </head>
 
@@ -392,7 +572,7 @@
               </div>
             </div>
 
-            <button class="btn secondary" id="skipReadBtn">B&#7887; &#273;&#7885;c</button>
+            <button class="btn secondary" id="skipReadBtn">Bỏ đọc</button>
           </div>
         </div>
 
@@ -403,8 +583,14 @@
           </div>
 
           <div class="qWrap">
-            <div class="qText" id="qText">...</div>
-            <img id="qImg" class="qImg" alt="minh hoạ" />
+            <div class="qGrid">
+              <div class="qText" id="qText">...</div>
+
+              <button class="qThumb" id="qThumbBtn" type="button" aria-label="Phóng to hình minh hoạ">
+                <img id="qImg" class="qImg" alt="minh hoạ" />
+                <div class="qThumbHint">Nhấn để phóng</div>
+              </button>
+            </div>
           </div>
 
           <div id="dynamic"></div>
@@ -430,12 +616,19 @@
 
   <div class="toast" id="toast"></div>
 
+  <!-- ✅ Image Zoom Modal -->
+  <div class="imgModal" id="imgModal" aria-hidden="true">
+    <div class="imgModal__backdrop" id="imgModalBg"></div>
+    <button class="imgModal__close" id="imgModalClose" aria-label="Đóng">✕</button>
+    <div class="imgModal__panel" role="dialog" aria-modal="true">
+      <img id="imgModalImg" alt="Phóng to hình minh hoạ" />
+      <div class="imgModal__hint">Chạm 2 lần để phóng / Pinch để zoom / Kéo để xem</div>
+    </div>
+  </div>
+
   <script>
     /***********************
      * ÂM THANH (offline)
-     * assets/timer.mp3
-     * assets/correct.mp3
-     * assets/wrong.mp3
      ***********************/
     const audio = {
       enabled: true,
@@ -457,7 +650,7 @@
     }
 
     /***********************
-     * MathJax render (MathType-style)
+     * MathJax render
      ***********************/
     function renderMath(root = document){
       if(window.MathJax && MathJax.typesetPromise){
@@ -467,8 +660,7 @@
     }
 
     /***********************
-     * NGÂN HÀNG CÂU HỎI: Bài 16 - Lực tương tác
-     * Lưu ý: công thức nên viết dạng LaTeX, bọc \\( ... \\) hoặc \\[ ... \\]
+     * NGÂN HÀNG CÂU HỎI (BÀI 15)
      ***********************/
     const GAME = {
       readSeconds: 10,
@@ -706,7 +898,6 @@
         }
       ]
     };
-
     /***********************
      * STATE + DOM
      ***********************/
@@ -767,7 +958,18 @@
       els.explain.classList.add("show");
       waitForContinue();
       renderMath(els.explain);
+
+      // ✅ MOBILE FIX: mở cuộn và cuộn xuống phần giải thích
+      const qa = document.getElementById("questionArea");
+      qa.classList.remove("locked");
+      qa.classList.add("unlocked");
+
+      // cuộn xuống cuối để thấy đáp án + nút tiếp tục
+      setTimeout(()=>{
+        qa.scrollTo({ top: qa.scrollHeight, behavior: "smooth" });
+      }, 120);
     }
+
 
     /***********************
      * TIMER READ
@@ -805,6 +1007,67 @@
     }
 
     /***********************
+     * IMAGE ZOOM MODAL
+     ***********************/
+    const modal = document.getElementById("imgModal");
+    const modalImg = document.getElementById("imgModalImg");
+    const modalBg = document.getElementById("imgModalBg");
+    const modalClose = document.getElementById("imgModalClose");
+    const qImgEl = document.getElementById("qImg");
+    const qThumbBtn = document.getElementById("qThumbBtn");
+
+    let zoomed = false;
+
+    function openImgModal(src){
+      if(!src) return;
+      modalImg.src = src;
+      modal.classList.add("show");
+      modal.setAttribute("aria-hidden","false");
+      document.body.style.overflow = "hidden";
+
+      zoomed = false;
+      modalImg.style.transform = "scale(1)";
+      modalImg.style.transformOrigin = "center center";
+    }
+
+    function closeImgModal(){
+      modal.classList.remove("show");
+      modal.setAttribute("aria-hidden","true");
+      document.body.style.overflow = "";
+      modalImg.removeAttribute("src");
+    }
+
+    qThumbBtn.addEventListener("click", ()=> openImgModal(qImgEl.src));
+    modalBg.addEventListener("click", closeImgModal);
+    modalClose.addEventListener("click", (e)=>{
+    e.preventDefault();
+    e.stopPropagation();
+    closeImgModal();
+  }, true); // ✅ capture
+
+  modalBg.addEventListener("click", (e)=>{
+    e.preventDefault();
+    e.stopPropagation();
+    closeImgModal();
+  }, true);
+
+
+    document.addEventListener("keydown", (e)=>{
+      if(e.key === "Escape" && modal.classList.contains("show")) closeImgModal();
+    });
+
+    let lastTap = 0;
+    modalImg.addEventListener("click", ()=>{
+      const now = Date.now();
+      if(now - lastTap < 280){
+        zoomed = !zoomed;
+        modalImg.style.transform = zoomed ? "scale(2)" : "scale(1)";
+        modalImg.style.transformOrigin = "center center";
+      }
+      lastTap = now;
+    });
+
+    /***********************
      * NAV
      ***********************/
     function loadQuestion(){
@@ -812,23 +1075,28 @@
       state.lock = false;
       els.dynamic.innerHTML = "";
 
+      const qa = document.getElementById("questionArea");
+      qa.classList.add("locked");
+      qa.classList.remove("unlocked");
+
+
       const part = GAME.parts[state.partIndex];
       const qObj = part.questions[state.qIndex];
 
       els.stageTitle.textContent = `${part.name}: ${part.type}`;
       els.qType.textContent = part.type;
 
-      // ✅ dùng innerHTML để hiển thị công thức LaTeX
       els.qText.innerHTML = qObj.q;
 
-      // ===== HIỂN THỊ ẢNH MINH HOẠ (NẾU CÓ) =====
-      const qImg = document.getElementById("qImg");
+      // ảnh
       if(qObj.img){
-        qImg.src = qObj.img;
-        qImg.classList.add("show");
+        qImgEl.src = qObj.img;
+        qImgEl.classList.add("show");
+        qThumbBtn.style.display = "flex";
       }else{
-        qImg.removeAttribute("src");
-        qImg.classList.remove("show");
+        qImgEl.removeAttribute("src");
+        qImgEl.classList.remove("show");
+        qThumbBtn.style.display = "none";
       }
 
       updateHUD();
@@ -838,9 +1106,8 @@
       if(state.partIndex === 0) renderMCQ(qObj);
       if(state.partIndex === 1) renderTF(qObj);
       if(state.partIndex === 2) renderArrange(qObj);
-      if(state.partIndex === 3) renderFill4(qObj);
+      if(state.partIndex === 3) renderNumeric(qObj);
 
-      // ✅ render MathJax cho toàn bộ vùng câu hỏi
       renderMath(document.getElementById("questionArea"));
     }
 
@@ -881,6 +1148,9 @@
     }
 
     function resetGame(){
+      const qa = document.getElementById("questionArea");
+      qa.classList.add("locked");
+      qa.classList.remove("unlocked");
       stopReading();
       state = { started:false, partIndex:0, qIndex:0, score:0, lock:false, readLeft: GAME.readSeconds, readingTimerId:null };
       els.stageTitle.textContent = "Sẵn sàng lên ngôi 👑";
@@ -890,6 +1160,7 @@
       hideExplain();
       updateHUD();
       updateProgress();
+      qThumbBtn.style.display = "none";
       renderMath(document.getElementById("questionArea"));
     }
 
@@ -908,8 +1179,6 @@
       qObj.options.forEach((txt, idx)=>{
         const btn = document.createElement("button");
         btn.className = "opt";
-
-        // ✅ txt có thể chứa LaTeX => dùng innerHTML
         btn.innerHTML = `<div class="badge">${String.fromCharCode(65+idx)}</div><div>${txt}</div>`;
 
         btn.onclick = ()=>{
@@ -988,7 +1257,7 @@
       }
       return a;
     }
-    function normalize(s){
+    function normalizeSentence(s){
       return (s||"")
         .toLowerCase()
         .replace(/\s+/g," ")
@@ -1060,7 +1329,7 @@
         const userSentence = words.join(" ").replace(/\s+([,.;!?])/g, "$1");
         const target = qObj.answerSentence.trim();
 
-        const ok = normalize(userSentence) === normalize(target);
+        const ok = normalizeSentence(userSentence) === normalizeSentence(target);
         if(ok){
           playSound(audio.correct);
           state.score++;
@@ -1094,10 +1363,44 @@
       renderMath(els.dynamic);
     }
 
-    function renderFill4(qObj){
+    /***********************
+     * PART 4: NHẬP ĐÁP SỐ (LINH HOẠT)
+     ***********************/
+    function cleanSpaces(s){ return (s||"").replace(/\s+/g," ").trim(); }
+    function extractFirstNumber(s){
+      const m = (s||"").replace(/,/g,".").match(/-?\d+(\.\d+)?/);
+      return m ? parseFloat(m[0]) : null;
+    }
+    function isDegreeAnswer(ans){ return /°|do|độ/i.test(ans||""); }
+    function isClose(a,b,eps){ if(a==null || b==null) return false; return Math.abs(a-b) <= eps; }
+
+    function checkNumericAnswer(userRaw, answerRaw){
+      const user = cleanSpaces(userRaw);
+      const ans  = cleanSpaces(answerRaw);
+      if(!user) return { ok:false, reason:"⚠️ Bạn chưa nhập đáp án." };
+
+      if(isDegreeAnswer(ans)){
+        const uNum = extractFirstNumber(user);
+        const aNum = extractFirstNumber(ans);
+        if(uNum==null) return { ok:false, reason:"⚠️ Hãy nhập một số (ví dụ: 90 hoặc 90°)." };
+        const ok = isClose(uNum, aNum, 1);
+        return { ok, reason: ok ? "" : "❌ Chưa đúng (gợi ý: làm tròn đến độ)." };
+      }
+
+      const uNum = extractFirstNumber(user);
+      const aNum = extractFirstNumber(ans);
+      if(uNum!=null && aNum!=null){
+        const okNum = isClose(uNum, aNum, 0.01);
+        return { ok: okNum, reason: okNum ? "" : "❌ Chưa đúng (kiểm tra lại phép tính)." };
+      }
+
+      return { ok:false, reason:"❌ Chưa đúng." };
+    }
+
+    function renderNumeric(qObj){
       const note = document.createElement("div");
       note.className = "hint";
-      note.textContent = "Nhập đúng 4 kí tự (ví dụ: 0001, 0002, 9999...). (Sau đó bấm Tiếp tục)";
+      note.textContent = "Nhập đáp số (có thể dùng dấu phẩy hoặc dấu chấm; có/không đơn vị). Ví dụ: 0,30; 0.30 N; 90°";
       els.dynamic.appendChild(note);
 
       const row = document.createElement("div");
@@ -1105,11 +1408,12 @@
 
       const input = document.createElement("input");
       input.className = "num";
-      input.maxLength = 4;
-      input.placeholder = "____";
-      input.inputMode = "numeric";
+      input.placeholder = "Nhập đáp số...";
+      input.inputMode = "decimal";
+      input.autocomplete = "off";
+      input.spellcheck = false;
       input.addEventListener("input", ()=>{
-        input.value = input.value.replace(/[^\d.]/g,"").slice(0,4);
+        input.value = input.value.replace(/[^\d.,a-zA-Z°\s-]/g,"");
       });
 
       const submitBtn = document.createElement("button");
@@ -1120,21 +1424,21 @@
         if(state.lock) return;
 
         const v = input.value.trim();
-        if(v.length !== 4) return toast("⚠️ Cần nhập đúng <b>4 kí tự</b>.");
+        const res = checkNumericAnswer(v, qObj.answer);
 
-        state.lock = true;
-        const ok = (v === qObj.answer4);
-        if(ok){
-          playSound(audio.correct);
-          state.score++;
-          els.scoreLabel.textContent = state.score;
-          toast("✅ Đúng! +1 điểm");
-        }else{
+        if(!res.ok){
+          if(res.reason) toast(res.reason);
           playSound(audio.wrong);
-          toast("❌ Sai!");
+          return;
         }
 
-        showExplain(qObj.answer4, qObj.explain);
+        state.lock = true;
+        playSound(audio.correct);
+        state.score++;
+        els.scoreLabel.textContent = state.score;
+        toast("✅ Đúng! +1 điểm");
+
+        showExplain(qObj.answer, qObj.explain);
       };
 
       row.appendChild(input);
