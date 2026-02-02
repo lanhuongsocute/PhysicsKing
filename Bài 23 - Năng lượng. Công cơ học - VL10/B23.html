@@ -1,0 +1,1344 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>👑 PHYSICS KING • Cô Nhung Cute</title>
+
+  <!-- ✅ 1 FONT DUY NHẤT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ✅ MathJax -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(','\\)'], ['$', '$']],
+        displayMath: [['\\[','\\]'], ['$$','$$']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script','noscript','style','textarea','pre','code']
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    /* =====================
+      RESET + BIẾN MÀU
+    ===================== */
+    :root{
+      --bg1:#0b1020; --bg2:#111a33;
+      --text:#eaf0ff; --muted:#b9c6ff;
+      --gold:#ffd36a; --green:#39d98a; --red:#ff5c7a; --blue:#6aa8ff;
+      --shadow: 0 18px 40px rgba(0,0,0,.45);
+    }
+
+    *{ box-sizing:border-box; }
+
+    html, body{
+      margin:0;
+      padding:0;
+      width:100%;
+      height:100%;
+      font-family:"Manrope", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* =====================
+      BODY – CHO PHÉP CUỘN
+    ===================== */
+    body{
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 10% 0%, #1b2b77 0%, transparent 55%),
+        radial-gradient(900px 600px at 100% 10%, #7a1d6e 0%, transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+
+      overflow-y:auto;
+      overflow-x:hidden;
+      -webkit-overflow-scrolling:touch;
+    }
+
+    /* =====================
+      BACKGROUND SAO
+    ===================== */
+    .stars{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.32;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent 60%),
+        radial-gradient(1px 1px at 120px 80px, #fff, transparent 60%),
+        radial-gradient(1px 1px at 220px 140px, #fff, transparent 60%);
+      background-size:1000px 500px;
+    }
+
+    /* =====================
+      STAGE – KHUNG NGOÀI
+    ===================== */
+    .stage{
+      min-height:100vh;
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px;
+    }
+
+    /* =====================
+      PHONE – KHUNG 9:16
+      (⚠️ BẮT BUỘC CÓ HEIGHT)
+    ===================== */
+    .phone{
+      height:min(100vh, 980px);
+      width:calc(min(100vh, 980px) * 9 / 16);
+      max-width:100vw;
+
+      position:relative;
+      border-radius:34px;
+      border:1px solid rgba(255,255,255,.14);
+      background:linear-gradient(180deg, rgba(15,23,48,.7), rgba(15,23,48,.4));
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      backdrop-filter:blur(10px);
+    }
+
+    /* =====================
+      SAFE – VÙNG NỘI DUNG
+    ===================== */
+    .safe{
+      position:absolute;
+      inset:22px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      min-height:0; /* 🔑 cho flex + scroll */
+    }
+
+    /* =====================
+      HEADER
+    ===================== */
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      padding:14px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.18);
+    }
+
+    .brand{ display:flex; gap:12px; align-items:center; }
+
+    .logo{
+      width:48px; height:48px;
+      border-radius:18px;
+      background:linear-gradient(135deg,#ffcc66,#ff5ad6);
+      display:grid;
+      place-items:center;
+      font-size:24px;
+    }
+
+    .title h1{
+      margin:0;
+      font-size:18px;
+      font-weight:800;
+    }
+
+    .title .sub{
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    /* =====================
+      META + PROGRESS
+    ===================== */
+    .meta{
+      padding:12px 14px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.16);
+    }
+
+    .progress{
+      height:12px;
+      background:rgba(255,255,255,.08);
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:8px;
+    }
+
+    .bar{
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,#6aa8ff,#39d98a,#ffd36a,#ff5ad6);
+    }
+
+    /* =====================
+      QCARD – VÙNG CUỘN
+    ===================== */
+    .qcard{
+      flex:1;
+      min-height:0;
+      padding:14px;
+      border-radius:26px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.18);
+
+      overflow-y:auto;
+      overflow-x:hidden;
+      -webkit-overflow-scrolling:touch;
+    }
+
+    /* =====================
+      QUESTION
+    ===================== */
+    .qText{
+      font-size:clamp(18px,2.2vh,26px);
+      font-weight:800;
+      line-height:1.3;
+      margin:8px 0;
+      white-space:pre-line;
+    }
+
+    /* =====================
+      OPTIONS
+    ===================== */
+    .options{
+      display:grid;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .opt{
+      width:100%;
+      text-align:left;
+      padding:14px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.07);
+      color:var(--text);
+      cursor:pointer;
+
+      display:flex;
+      gap:12px;
+      align-items:flex-start; /* giữ */
+    }
+
+
+    /* =====================
+      EXPLAIN
+    ===================== */
+    .explain{
+      margin-top:14px;
+      padding:12px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      display:none;
+    }
+
+    .explain.show{ display:block; }
+
+    /* =====================
+      BOTTOM
+    ===================== */
+    .bottom{
+      display:flex;
+      gap:10px;
+      padding:12px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.16);
+    }
+
+    /* =====================
+      BUTTON
+    ===================== */
+    .btn{
+      flex:1;
+      padding:12px;
+      border-radius:16px;
+      border:none;
+      font-weight:800;
+      background:linear-gradient(135deg,var(--gold),#ff8bd8);
+      cursor:pointer;
+    }
+
+    .btn.secondary{
+      background:rgba(255,255,255,.08);
+      color:var(--text);
+    }
+
+    /* =====================
+      MOBILE FIX
+    ===================== */
+    @media (max-width:520px){
+      .safe{ inset:14px; }
+      .qText{ font-size:18px; }
+    }
+
+    /* =========================
+      ✅ RESTORE THUMB + IMAGE + MODAL ZOOM
+      (Dán vào CUỐI thẻ <style>)
+      ========================= */
+
+    /* khung câu hỏi + ảnh nhỏ */
+    .qWrap{ margin-bottom:6px; }
+    .qGrid{
+      display:grid;
+      grid-template-columns: 1fr 140px;
+      gap:12px;
+      align-items:start;
+    }
+
+    /* nút thumbnail */
+    .qThumb{
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      border-radius: 16px;
+      padding: 8px;
+      cursor: zoom-in;
+      display:flex;
+      flex-direction: column;
+      gap: 8px;
+
+      /* ✅ đảm bảo nút không bị reset mất */
+      appearance: none;
+      -webkit-appearance: none;
+      outline: none;
+    }
+
+    /* ảnh thumbnail */
+    .qImg{
+      width:100%;
+      height: 110px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.12);
+      padding: 6px;
+
+      display:none; /* script sẽ add class show */
+      cursor: zoom-in;
+    }
+    .qImg.show{ display:block; }
+
+    .qThumbHint{
+      font-size: 11px;
+      color: var(--muted);
+      text-align:center;
+      opacity:.9;
+      line-height:1.1;
+    }
+
+    /* ===== Image Zoom Modal ===== */
+    .imgModal{
+      position: fixed;
+      inset: 0;
+      display: none;
+      z-index: 99999; /* ✅ nổi trên tất cả */
+    }
+    .imgModal.show{ display:block; }
+    .imgModal, .imgModal *{ pointer-events: auto; }
+
+    .imgModal__backdrop{
+      position:absolute; inset:0;
+      background: rgba(0,0,0,.72);
+      backdrop-filter: blur(6px);
+      z-index: 1;
+    }
+
+    .imgModal__panel{
+      position:absolute;
+      inset: 0;
+      display:grid;
+      place-items:center;
+      padding: max(18px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+      z-index: 2;
+    }
+
+    #imgModalImg{
+      max-width: min(980px, 96vw);
+      max-height: 82vh;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      padding: 10px;
+      touch-action: manipulation;
+      cursor: zoom-out;
+    }
+
+    .imgModal__close{
+      position:absolute;
+      top: max(12px, env(safe-area-inset-top));
+      right: 12px;
+      z-index: 3;
+
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(15,23,48,.92);
+      color: var(--text);
+      width:44px; height:44px;
+      border-radius: 14px;
+      font-size:18px;
+      cursor:pointer;
+
+      display:grid;
+      place-items:center;
+    }
+
+    .imgModal__hint{
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align:center;
+      opacity: .9;
+    }
+
+    /* mobile */
+    @media (max-width:520px){
+      .qGrid{ grid-template-columns: 1fr 124px; gap: 10px; }
+      .qThumb{ border-radius: 14px; padding: 6px; gap: 6px; }
+      .qImg{ height: 92px; border-radius: 10px; padding: 4px; }
+      .qThumbHint{ font-size: 10px; }
+    }
+    @media (max-width:360px){
+      .qGrid{ grid-template-columns: 1fr; }
+      .qImg{ height: 110px; }
+    }
+
+    /* ✅ ép nội dung đáp án căn trái hoàn toàn */
+    .opt > div:last-child{
+      flex:1;                 /* chiếm hết chiều ngang còn lại */
+      text-align:left;
+      align-self:flex-start;  /* không bị canh giữa theo badge */
+      line-height:1.35;
+    }
+
+    @media (max-width:520px){
+      .opt > div:last-child{
+        font-size:15px;
+        line-height:1.25;
+      }
+    }
+
+
+  </style>
+</head>
+
+<body>
+  <div class="stars"></div>
+
+  <div class="stage">
+    <div class="phone">
+      <div class="safe">
+
+        <div class="header">
+          <div class="brand">
+            <div class="logo">👑</div>
+            <div class="title">
+              <h1>PHYSICS KING</h1>
+              <div class="sub"> Bài 23 - Năng lượng. Công cơ học  • Cô Nhung Cute • 0972.46.48.52 • conhungcute.com</div>
+            </div>
+          </div>
+
+          <div class="miniRow">
+            <div class="pill">Phần <strong id="partLabel">—</strong></div>
+            <div class="pill">Câu <strong id="qLabel">—</strong></div>
+            <div class="pill">Điểm <strong id="scoreLabel">0</strong></div>
+          </div>
+        </div>
+
+        <div class="meta">
+          <div class="big" id="stageTitle">Sẵn sàng lên ngôi 👑</div>
+          <div class="kicker" id="qType">Nhấn Bắt đầu để chơi</div>
+
+          <div class="progress"><div class="bar" id="bar"></div></div>
+
+          <div class="timerRow">
+            <div class="timer">
+              <div class="dot"></div>
+              <div>
+                <div style="font-size:12px;color:var(--muted); font-weight:600;">Thời gian đọc câu hỏi</div>
+                <div class="t"><span id="readTime">10</span>s</div>
+              </div>
+            </div>
+
+            <button class="btn secondary" id="skipReadBtn">Bỏ đọc</button>
+          </div>
+        </div>
+
+        <div class="qcard" id="questionArea">
+          <div class="qTop">
+            <div class="qType">Câu hỏi</div>
+            <button class="btn secondary" id="soundBtn">🔊 ON</button>
+          </div>
+
+          <div class="qWrap">
+            <div class="qGrid">
+              <div class="qText" id="qText">...</div>
+
+              <button class="qThumb" id="qThumbBtn" type="button" aria-label="Phóng to hình minh hoạ">
+                <img id="qImg" class="qImg" alt="minh hoạ" />
+                <div class="qThumbHint">Nhấn để phóng</div>
+              </button>
+            </div>
+          </div>
+
+          <div id="dynamic"></div>
+
+          <div class="explain" id="explain">
+            <div class="label">Đáp án đúng: <span class="ans" id="ansText">—</span></div>
+            <div class="why" id="whyText">—</div>
+
+            <div class="submitRow" style="margin-top:12px">
+              <button class="btn" id="continueBtn" disabled>➡️ Tiếp tục</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom">
+          <button class="btn" id="startBtn" style="flex:1">▶ Bắt đầu</button>
+          <button class="btn secondary" id="restartBtn">↻ Chơi lại</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- ✅ Image Zoom Modal -->
+  <div class="imgModal" id="imgModal" aria-hidden="true">
+    <div class="imgModal__backdrop" id="imgModalBg"></div>
+    <button class="imgModal__close" id="imgModalClose" aria-label="Đóng">✕</button>
+    <div class="imgModal__panel" role="dialog" aria-modal="true">
+      <img id="imgModalImg" alt="Phóng to hình minh hoạ" />
+      <div class="imgModal__hint">Chạm 2 lần để phóng / Pinch để zoom / Kéo để xem</div>
+    </div>
+  </div>
+
+  <script>
+    /***********************
+     * ÂM THANH (offline)
+     ***********************/
+    const audio = {
+      enabled: true,
+      timer: new Audio("assets/timer.mp3"),
+      correct: new Audio("assets/correct.mp3"),
+      wrong: new Audio("assets/wrong.mp3"),
+    };
+    audio.timer.loop = true;
+    audio.timer.volume = 0.35;
+    audio.correct.volume = 0.70;
+    audio.wrong.volume = 0.70;
+
+    function playSound(aud){
+      if(!audio.enabled) return;
+      try{ aud.currentTime = 0; aud.play(); }catch(e){}
+    }
+    function stopSound(aud){
+      try{ aud.pause(); aud.currentTime = 0; }catch(e){}
+    }
+
+    /***********************
+     * MathJax render
+     ***********************/
+    function renderMath(root = document){
+      if(window.MathJax && MathJax.typesetPromise){
+        return MathJax.typesetPromise([root]).catch(()=>{});
+      }
+      return Promise.resolve();
+    }
+
+    /***********************
+     * NGÂN HÀNG CÂU HỎI (BÀI 15)
+     ***********************/
+    const GAME = {
+      readSeconds: 10,
+      parts: [
+        // =========================
+        // PHẦN 1: TRẮC NGHIỆM 4 LỰA CHỌN
+        // =========================
+        {
+          name: "Phần 1",
+          type: "Trắc nghiệm 4 lựa chọn",
+          questions: [
+            {
+              q: "Quan sát chuỗi động tác nâng tạ (từ vị trí 1 → 4). Năng lượng của hệ (người + tạ) biến đổi nổi bật nhất là:",
+              img: "assets/bai23/1.jpg",
+              options: [
+                "Hóa năng trong cơ bắp chuyển hoá thành cơ năng của tạ",
+                "Quang năng chuyển hoá thành nhiệt năng",
+                "Điện năng chuyển hoá thành quang năng",
+                "Thế năng hấp dẫn của tạ chuyển hoá thành điện năng"
+              ],
+              answerIndex: 0,
+              explain:
+                "Khi nâng tạ, cơ bắp sử dụng hóa năng và chuyển hoá thành cơ năng, làm tạ tăng độ cao (tăng thế năng)."
+            },
+            {
+              q: "Trong thí nghiệm cánh quạt khuấy nước (thí nghiệm kiểu Joule), quá trình chuyển hoá năng lượng đúng là:",
+              img: "assets/bai23/2.jpg",
+              options: [
+                "Nhiệt năng → cơ năng",
+                "Cơ năng → nhiệt năng",
+                "Quang năng → cơ năng",
+                "Điện năng → hóa năng"
+              ],
+              answerIndex: 1,
+              explain:
+                "Cánh quạt quay làm nước nóng lên do ma sát/nhớt → cơ năng chuyển hoá thành nhiệt năng."
+            },
+            {
+              q: "Phát biểu đúng nhất về 'thực hiện công cơ học' là:",
+              img: "assets/bai23/3.jpg",
+              options: [
+                "Chỉ cần có lực tác dụng thì luôn thực hiện công",
+                "Chỉ cần vật chuyển động thì chắc chắn có công",
+                "Có lực tác dụng lên vật và gây ra độ dời thì có thể thực hiện công",
+                "Công cơ học chỉ xảy ra khi vật chuyển động thẳng đều"
+              ],
+              answerIndex: 2,
+              explain:
+                "Công cơ học gắn với sự truyền năng lượng khi lực gây ra độ dời (hoặc có thành phần theo hướng độ dời)."
+            },
+            {
+              q: "Khi lực không đổi và cùng phương với chuyển dời, công của lực được tính theo công thức:",
+              img: "assets/bai23/4.jpg",
+              options: ["A = F/s", "A = F·s", "A = F·s²", "A = F·cosα"],
+              answerIndex: 1,
+              explain:
+                "Nếu lực cùng hướng chuyển dời: A = F·s (đơn vị J)."
+            },
+            {
+              q: "Xét công thức tổng quát A = F·s·cosα. Khi α > 90° và α < 180° thì công của lực là:",
+              img: "assets/bai23/5.jpg",
+              options: ["Công phát động (A > 0)", "Công bằng 0", "Công cản (A < 0)", "Không xác định"],
+              answerIndex: 2,
+              explain:
+                "Khi α nằm giữa 90° và 180° thì cosα < 0 ⇒ A < 0 (công cản)."
+            }
+          ]
+        },
+
+        // =========================
+        // PHẦN 2: ĐÚNG / SAI
+        // =========================
+        {
+          name: "Phần 2",
+          type: "Đúng / Sai",
+          questions: [
+            {
+              q: "Năng lượng có thể truyền từ vật này sang vật khác và có thể chuyển hoá từ dạng này sang dạng khác.",
+              img: "assets/bai23/6.jpg",
+              answerTF: true,
+              explain:
+                "Đây là ý chính của phần 'Năng lượng': truyền và chuyển hoá năng lượng là phổ biến."
+            },
+            {
+              q: "Nếu lực tác dụng lên vật nhưng vật không có độ dời thì lực vẫn thực hiện công cơ học.",
+              img: "assets/bai23/7.jpg",
+              answerTF: false,
+              explain:
+                "Không có độ dời ⇒ A = F·s·cosα = 0."
+            },
+            {
+              q: "Công cơ học là một dạng truyền năng lượng trong quá trình lực tác dụng làm vật dịch chuyển.",
+              img: "assets/bai23/8.jpg",
+              answerTF: true,
+              explain:
+                "Công cơ học mô tả năng lượng được truyền do lực gây ra độ dời."
+            },
+            {
+              q: "Khi α = 90° (lực vuông góc với chuyển dời) thì công của lực bằng 0.",
+              img: "assets/bai23/9.jpg",
+              answerTF: true,
+              explain:
+                "Vì cos90° = 0 ⇒ A = 0."
+            },
+            {
+              q: "Trong thí nghiệm kiểu Joule, cơ năng của cánh quạt khuấy nước có thể chuyển hoá thành nhiệt năng của nước.",
+              img: "assets/bai23/10.jpg",
+              answerTF: true,
+              explain:
+                "Do ma sát/nhớt, năng lượng cơ chuyển sang nhiệt làm nước nóng lên."
+            }
+          ]
+        },
+
+        // =========================
+        // PHẦN 3: SẮP XẾP TỪ CÓ NGHĨA
+        // =========================
+        {
+          name: "Phần 3",
+          type: "Sắp xếp từ có nghĩa",
+          questions: [
+            {
+              q: "Sắp xếp để được phát biểu đúng về năng lượng.",
+              img: "assets/bai23/11.jpg",
+              words: ["Năng", "lượng", "có", "thể", "truyền", "từ", "vật", "này", "sang", "vật", "khác."],
+              answerSentence: "Năng lượng có thể truyền từ vật này sang vật khác.",
+              explain:
+                "Ý trọng tâm: năng lượng truyền giữa các vật/hệ."
+            },
+            {
+              q: "Sắp xếp để được phát biểu đúng về chuyển hoá năng lượng.",
+              img: "assets/bai23/12.jpg",
+              words: ["Năng", "lượng", "có", "thể", "chuyển", "hoá", "từ", "dạng", "này", "sang", "dạng", "khác."],
+              answerSentence: "Năng lượng có thể chuyển hoá từ dạng này sang dạng khác.",
+              explain:
+                "Năng lượng không tự sinh ra/mất đi, nhưng có thể đổi dạng."
+            },
+            {
+              q: "Sắp xếp để được định nghĩa đúng về công cơ học.",
+              img: "assets/bai23/13.jpg",
+              words: ["Công", "cơ", "học", "là", "một", "dạng", "truyền", "năng", "lượng", "khi", "lực", "làm", "vật", "dịch", "chuyển."],
+              answerSentence: "Công cơ học là một dạng truyền năng lượng khi lực làm vật dịch chuyển.",
+              explain:
+                "Đúng theo nội dung bài: công cơ học gắn với lực và độ dời."
+            },
+            {
+              q: "Sắp xếp để được công thức tính công tổng quát (dạng chữ).",
+              img: "assets/bai23/14.jpg",
+              words: ["A", "=", "F", "·", "s", "·", "cosα"],
+              answerSentence: "A = F·s·cosα",
+              explain:
+                "Công của lực: A = F·s·cosα (α là góc giữa lực và chuyển dời)."
+            },
+            {
+              q: "Sắp xếp để được kết luận đúng khi lực cùng hướng chuyển dời.",
+              img: "assets/bai23/15.jpg",
+              words: ["Khi", "lực", "cùng", "hướng", "chuyển", "dời,", "A", "=", "F", "·", "s."],
+              answerSentence: "Khi lực cùng hướng chuyển dời, A = F·s.",
+              explain:
+                "Trường hợp đặc biệt của A = F·s·cosα khi α = 0°."
+            }
+          ]
+        },
+
+        // =========================
+        // PHẦN 4: ĐIỀN SỐ LIỆU (4 KÍ TỰ)
+        // =========================
+        {
+          name: "Phần 4",
+          type: "Điền số liệu (4 kí tự)",
+          questions: [
+            {
+              q: "Đơn vị của công trong hệ SI là Jun (J). 1 J tương ứng với bao nhiêu N·m? (nhập 4 kí tự)",
+              img: "assets/bai23/16.jpg",
+              answer4: "0001",
+              explain:
+                "1 J = 1 N·m."
+            },
+            {
+              q: "Một lực F = 10 N kéo vật chuyển dời s = 3 m cùng hướng lực. Công của lực là bao nhiêu J? (nhập 4 kí tự)",
+              img: "assets/bai23/17.jpg",
+              answer4: "0030",
+              explain:
+                "A = F·s = 10·3 = 30 J."
+            },
+            {
+              q: "Nếu lực vuông góc với chuyển dời (α = 90°) thì công của lực bằng bao nhiêu J? (nhập 4 kí tự)",
+              img: "assets/bai23/18.jpg",
+              answer4: "0000",
+              explain:
+                "A = F·s·cos90° = 0."
+            },
+            {
+              q: "Một lực F = 50 N kéo vật chuyển dời s = 4 m, góc giữa lực và chuyển dời là 60°. Công của lực là bao nhiêu J? (nhập 4 kí tự)",
+              img: "assets/bai23/19.jpg",
+              answer4: "0100",
+              explain:
+                "A = F·s·cos60° = 50·4·0,5 = 100 J."
+            },
+            {
+              q:
+                "Xét các nhận định sau:<br>" +
+                "1) Công cơ học mô tả sự truyền năng lượng do lực gây ra độ dời.<br>" +
+                "2) Nếu không có độ dời thì công chắc chắn khác 0.<br>" +
+                "3) A = F·s·cosα áp dụng khi lực không đổi.<br>" +
+                "4) Khi α > 90° thì công của lực là công cản (A < 0).<br>" +
+                "Có bao nhiêu nhận định đúng? (nhập 4 kí tự)",
+              img: "assets/bai23/20.jpg",
+              answer4: "0003",
+              explain:
+                "(1) Đúng; (2) Sai; (3) Đúng; (4) Đúng ⇒ có 3 nhận định đúng."
+            }
+          ]
+        }
+      ]
+    };
+
+    /***********************
+     * STATE + DOM
+     ***********************/
+    let state = { started:false, partIndex:0, qIndex:0, score:0, lock:false, readLeft: GAME.readSeconds, readingTimerId:null };
+
+    const $ = id => document.getElementById(id);
+    const els = {
+      partLabel:$("partLabel"), qLabel:$("qLabel"), scoreLabel:$("scoreLabel"),
+      stageTitle:$("stageTitle"), qType:$("qType"), qText:$("qText"),
+      dynamic:$("dynamic"), explain:$("explain"), ansText:$("ansText"), whyText:$("whyText"),
+      continueBtn:$("continueBtn"),
+      readTime:$("readTime"), bar:$("bar"), toast:$("toast"),
+      startBtn:$("startBtn"), restartBtn:$("restartBtn"), soundBtn:$("soundBtn"), skipReadBtn:$("skipReadBtn")
+    };
+
+    function toast(msg){
+      els.toast.innerHTML = msg;
+      els.toast.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(()=>els.toast.classList.remove("show"), 2100);
+    }
+
+    function updateHUD(){
+      const part = GAME.parts[state.partIndex];
+      els.partLabel.textContent = part ? `${state.partIndex+1}/4` : "—";
+      els.qLabel.textContent = state.started ? `${state.qIndex+1}/5` : "—";
+      els.scoreLabel.textContent = state.score;
+      els.readTime.textContent = state.readLeft;
+    }
+
+    function updateProgress(){
+      const total = 20;
+      const done = state.started ? (state.partIndex*5 + state.qIndex) : 0;
+      els.bar.style.width = Math.round((done/total)*100) + "%";
+    }
+
+    function hideExplain(){
+      els.explain.classList.remove("show");
+      if(els.continueBtn){
+        els.continueBtn.disabled = true;
+        els.continueBtn.onclick = null;
+      }
+    }
+
+    function waitForContinue(){
+      if(!els.continueBtn) return;
+      els.continueBtn.disabled = false;
+      els.continueBtn.onclick = () => {
+        els.continueBtn.disabled = true;
+        nextQuestion();
+      };
+    }
+
+    function showExplain(ans, why){
+      // ✅ dùng innerHTML để MathJax render
+      els.ansText.innerHTML = ans;
+      els.whyText.innerHTML = why;
+      els.explain.classList.add("show");
+      waitForContinue();
+      renderMath(els.explain);
+
+      // ✅ MOBILE FIX: mở cuộn và cuộn xuống phần giải thích
+      const qa = document.getElementById("questionArea");
+      qa.classList.remove("locked");
+      qa.classList.add("unlocked");
+
+      // cuộn xuống cuối để thấy đáp án + nút tiếp tục
+      setTimeout(()=>{
+        qa.scrollTo({ top: qa.scrollHeight, behavior: "smooth" });
+      }, 120);
+    }
+
+
+    /***********************
+     * TIMER READ
+     ***********************/
+    function stopReading(){
+      if(state.readingTimerId){
+        clearInterval(state.readingTimerId);
+        state.readingTimerId = null;
+      }
+      stopSound(audio.timer);
+      state.readLeft = 0;
+      updateHUD();
+    }
+
+    function startReading(seconds){
+      stopReading();
+      state.readLeft = seconds;
+      updateHUD();
+      playSound(audio.timer);
+
+      state.readingTimerId = setInterval(()=>{
+        state.readLeft--;
+        if(state.readLeft < 0) state.readLeft = 0;
+        els.readTime.textContent = state.readLeft;
+
+        if(state.readLeft === 0){
+          stopReading();
+          toast("⏳ Hết thời gian đọc! Trả lời thôi.");
+        }
+      }, 1000);
+    }
+
+    function canAnswerNow(){
+      return state.readLeft === 0 && !state.lock;
+    }
+
+    /***********************
+     * IMAGE ZOOM MODAL
+     ***********************/
+    const modal = document.getElementById("imgModal");
+    const modalImg = document.getElementById("imgModalImg");
+    const modalBg = document.getElementById("imgModalBg");
+    const modalClose = document.getElementById("imgModalClose");
+    const qImgEl = document.getElementById("qImg");
+    const qThumbBtn = document.getElementById("qThumbBtn");
+
+    let zoomed = false;
+
+    function openImgModal(src){
+      if(!src) return;
+      modalImg.src = src;
+      modal.classList.add("show");
+      modal.setAttribute("aria-hidden","false");
+      document.body.style.overflow = "hidden";
+
+      zoomed = false;
+      modalImg.style.transform = "scale(1)";
+      modalImg.style.transformOrigin = "center center";
+    }
+
+    function closeImgModal(){
+      modal.classList.remove("show");
+      modal.setAttribute("aria-hidden","true");
+      document.body.style.overflow = "";
+      modalImg.removeAttribute("src");
+    }
+
+    qThumbBtn.addEventListener("click", ()=> openImgModal(qImgEl.src));
+    modalBg.addEventListener("click", closeImgModal);
+    modalClose.addEventListener("click", (e)=>{
+    e.preventDefault();
+    e.stopPropagation();
+    closeImgModal();
+  }, true); // ✅ capture
+
+  modalBg.addEventListener("click", (e)=>{
+    e.preventDefault();
+    e.stopPropagation();
+    closeImgModal();
+  }, true);
+
+
+    document.addEventListener("keydown", (e)=>{
+      if(e.key === "Escape" && modal.classList.contains("show")) closeImgModal();
+    });
+
+    let lastTap = 0;
+    modalImg.addEventListener("click", ()=>{
+      const now = Date.now();
+      if(now - lastTap < 280){
+        zoomed = !zoomed;
+        modalImg.style.transform = zoomed ? "scale(2)" : "scale(1)";
+        modalImg.style.transformOrigin = "center center";
+      }
+      lastTap = now;
+    });
+
+    /***********************
+     * NAV
+     ***********************/
+    function loadQuestion(){
+      hideExplain();
+      state.lock = false;
+      els.dynamic.innerHTML = "";
+
+      const qa = document.getElementById("questionArea");
+      qa.classList.add("locked");
+      qa.classList.remove("unlocked");
+
+
+      const part = GAME.parts[state.partIndex];
+      const qObj = part.questions[state.qIndex];
+
+      els.stageTitle.textContent = `${part.name}: ${part.type}`;
+      els.qType.textContent = part.type;
+
+      els.qText.innerHTML = qObj.q;
+
+      // ảnh
+      if(qObj.img){
+        qImgEl.src = qObj.img;
+        qImgEl.classList.add("show");
+        qThumbBtn.style.display = "flex";
+      }else{
+        qImgEl.removeAttribute("src");
+        qImgEl.classList.remove("show");
+        qThumbBtn.style.display = "none";
+      }
+
+      updateHUD();
+      updateProgress();
+      startReading(GAME.readSeconds);
+
+      if(state.partIndex === 0) renderMCQ(qObj);
+      if(state.partIndex === 1) renderTF(qObj);
+      if(state.partIndex === 2) renderArrange(qObj);
+      if(state.partIndex === 3) renderNumeric(qObj);
+
+      renderMath(document.getElementById("questionArea"));
+    }
+
+    function nextQuestion(){
+      hideExplain();
+      const lastQ = state.qIndex === 4;
+      const lastP = state.partIndex === 3;
+
+      if(lastQ){
+        if(lastP) return finishGame();
+        state.partIndex++;
+        state.qIndex = 0;
+      }else{
+        state.qIndex++;
+      }
+      loadQuestion();
+    }
+
+    function finishGame(){
+      stopReading();
+      els.bar.style.width = "100%";
+      els.qType.textContent = "Hoàn thành!";
+      els.qText.innerHTML = `🎉 Hoàn thành!<br>Tổng điểm: <b style="color:var(--gold)">${state.score}</b> / 20`;
+      els.dynamic.innerHTML = "";
+      hideExplain();
+      toast(`👑 Kết thúc! Điểm: <b>${state.score}</b>/20`);
+      renderMath(document.getElementById("questionArea"));
+    }
+
+    function startGame(){
+      state.started = true;
+      state.partIndex = 0;
+      state.qIndex = 0;
+      state.score = 0;
+      els.scoreLabel.textContent = "0";
+      loadQuestion();
+      toast("👑 Bắt đầu! Lên ngôi thôi!");
+    }
+
+    function resetGame(){
+      const qa = document.getElementById("questionArea");
+      qa.classList.add("locked");
+      qa.classList.remove("unlocked");
+      stopReading();
+      state = { started:false, partIndex:0, qIndex:0, score:0, lock:false, readLeft: GAME.readSeconds, readingTimerId:null };
+      els.stageTitle.textContent = "Sẵn sàng lên ngôi 👑";
+      els.qType.textContent = "Nhấn Bắt đầu để chơi";
+      els.qText.innerHTML = "Nhấn <b>Bắt đầu</b> ở dưới để bắt đầu.";
+      els.dynamic.innerHTML = "";
+      hideExplain();
+      updateHUD();
+      updateProgress();
+      qThumbBtn.style.display = "none";
+      renderMath(document.getElementById("questionArea"));
+    }
+
+    /***********************
+     * PART RENDERERS
+     ***********************/
+    function renderMCQ(qObj){
+      const note = document.createElement("div");
+      note.className = "hint";
+      note.textContent = "Luật: Chọn sai được chọn lại (giải thích chỉ hiện khi chọn đúng).";
+      els.dynamic.appendChild(note);
+
+      const wrap = document.createElement("div");
+      wrap.className = "options";
+
+      qObj.options.forEach((txt, idx)=>{
+        const btn = document.createElement("button");
+        btn.className = "opt";
+        btn.innerHTML = `<div class="badge">${String.fromCharCode(65+idx)}</div><div>${txt}</div>`;
+
+        btn.onclick = ()=>{
+          if(!canAnswerNow()) return toast("⏳ Đang đọc câu hỏi...");
+          if(state.lock) return;
+
+          if(idx === qObj.answerIndex){
+            btn.classList.add("correct");
+            playSound(audio.correct);
+            state.score++;
+            els.scoreLabel.textContent = state.score;
+
+            state.lock = true;
+            toast("✅ Đúng! +1 điểm");
+            showExplain(qObj.options[qObj.answerIndex], qObj.explain);
+          }else{
+            btn.classList.add("wrong");
+            playSound(audio.wrong);
+            toast("❌ Sai rồi! Chọn lại nhé.");
+          }
+        };
+
+        wrap.appendChild(btn);
+      });
+
+      els.dynamic.appendChild(wrap);
+      renderMath(els.dynamic);
+    }
+
+    function renderTF(qObj){
+      const note = document.createElement("div");
+      note.className = "hint";
+      note.textContent = "Luật: Chọn 1 lần. Trả lời xong sẽ hiện đáp án & giải thích. (Bấm Tiếp tục để qua câu)";
+      els.dynamic.appendChild(note);
+
+      const wrap = document.createElement("div");
+      wrap.className = "options";
+
+      const mk = (label, val) => {
+        const btn = document.createElement("button");
+        btn.className = "opt";
+        btn.innerHTML = `<div class="badge">${label}</div><div>${label==="Đ"?"Đúng":"Sai"}</div>`;
+        btn.onclick = ()=>{
+          if(!canAnswerNow()) return toast("⏳ Đang đọc câu hỏi...");
+          if(state.lock) return;
+          state.lock = true;
+
+          const ok = (val === qObj.answerTF);
+          if(ok){
+            btn.classList.add("correct");
+            playSound(audio.correct);
+            state.score++;
+            els.scoreLabel.textContent = state.score;
+            toast("✅ Đúng! +1 điểm");
+          }else{
+            btn.classList.add("wrong");
+            playSound(audio.wrong);
+            toast("❌ Sai!");
+          }
+          showExplain(qObj.answerTF ? "Đúng" : "Sai", qObj.explain);
+        };
+        return btn;
+      };
+
+      wrap.appendChild(mk("Đ", true));
+      wrap.appendChild(mk("S", false));
+      els.dynamic.appendChild(wrap);
+      renderMath(els.dynamic);
+    }
+
+    function shuffle(arr){
+      const a = arr.slice();
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]] = [a[j],a[i]];
+      }
+      return a;
+    }
+    function normalizeSentence(s){
+      return (s||"")
+        .toLowerCase()
+        .replace(/\s+/g," ")
+        .replace(/\s+([,.;!?])/g,"$1")
+        .trim();
+    }
+
+    function renderArrange(qObj){
+      const note = document.createElement("div");
+      note.className = "hint";
+      note.textContent = "Kéo thả từ để tạo câu đúng rồi nhấn Nộp. (Sau đó bấm Tiếp tục)";
+      els.dynamic.appendChild(note);
+
+      const sentenceLabel = document.createElement("div");
+      sentenceLabel.className = "hint";
+      sentenceLabel.textContent = "Câu của bạn:";
+      const sentence = document.createElement("div");
+      sentence.className = "sentence";
+      sentence.id = "sentence";
+
+      const bankLabel = document.createElement("div");
+      bankLabel.className = "hint";
+      bankLabel.textContent = "Ngân hàng từ:";
+      const wordbank = document.createElement("div");
+      wordbank.className = "wordbank";
+      wordbank.id = "wordbank";
+
+      function makeToken(text){
+        const el = document.createElement("div");
+        el.className = "token";
+        el.textContent = text;
+        el.draggable = true;
+        el.addEventListener("dragstart", (e)=>{
+          e.dataTransfer.setData("text/plain", text);
+          e.dataTransfer.effectAllowed = "move";
+        });
+        return el;
+      }
+
+      shuffle(qObj.words).forEach(w=>wordbank.appendChild(makeToken(w)));
+
+      function allowDrop(zone){
+        zone.addEventListener("dragover",(e)=>{e.preventDefault(); e.dataTransfer.dropEffect="move";});
+        zone.addEventListener("drop",(e)=>{
+          e.preventDefault();
+          if(!canAnswerNow()) return toast("⏳ Đang đọc câu hỏi...");
+          if(state.lock) return;
+          const w = e.dataTransfer.getData("text/plain");
+          const all = [...document.querySelectorAll(".token")];
+          const token = all.find(t=>t.textContent===w && t.parentElement!==zone);
+          if(token) zone.appendChild(token);
+        });
+      }
+      allowDrop(wordbank);
+      allowDrop(sentence);
+
+      const submitRow = document.createElement("div");
+      submitRow.className = "submitRow";
+
+      const submitBtn = document.createElement("button");
+      submitBtn.className = "btn";
+      submitBtn.textContent = "✅ Nộp";
+      submitBtn.onclick = ()=>{
+        if(!canAnswerNow()) return toast("⏳ Đang đọc câu hỏi...");
+        if(state.lock) return;
+        state.lock = true;
+
+        const words = [...sentence.querySelectorAll(".token")].map(t=>t.textContent);
+        const userSentence = words.join(" ").replace(/\s+([,.;!?])/g, "$1");
+        const target = qObj.answerSentence.trim();
+
+        const ok = normalizeSentence(userSentence) === normalizeSentence(target);
+        if(ok){
+          playSound(audio.correct);
+          state.score++;
+          els.scoreLabel.textContent = state.score;
+          toast("✅ Đúng! +1 điểm");
+        }else{
+          playSound(audio.wrong);
+          toast("❌ Chưa đúng!");
+        }
+
+        showExplain(target, qObj.explain);
+      };
+
+      const resetBtn = document.createElement("button");
+      resetBtn.className = "btn secondary";
+      resetBtn.textContent = "↺ Làm lại";
+      resetBtn.onclick = ()=>{
+        if(state.lock) return;
+        [...sentence.querySelectorAll(".token")].forEach(t=>wordbank.appendChild(t));
+      };
+
+      submitRow.appendChild(submitBtn);
+      submitRow.appendChild(resetBtn);
+
+      els.dynamic.appendChild(sentenceLabel);
+      els.dynamic.appendChild(sentence);
+      els.dynamic.appendChild(bankLabel);
+      els.dynamic.appendChild(wordbank);
+      els.dynamic.appendChild(submitRow);
+
+      renderMath(els.dynamic);
+    }
+
+    /***********************
+     * PART 4: NHẬP ĐÁP SỐ (LINH HOẠT)
+     ***********************/
+    function cleanSpaces(s){ return (s||"").replace(/\s+/g," ").trim(); }
+    function extractFirstNumber(s){
+      const m = (s||"").replace(/,/g,".").match(/-?\d+(\.\d+)?/);
+      return m ? parseFloat(m[0]) : null;
+    }
+    function isDegreeAnswer(ans){ return /°|do|độ/i.test(ans||""); }
+    function isClose(a,b,eps){ if(a==null || b==null) return false; return Math.abs(a-b) <= eps; }
+
+    function checkNumericAnswer(userRaw, answerRaw){
+      const user = cleanSpaces(userRaw);
+      const ans  = cleanSpaces(answerRaw);
+      if(!user) return { ok:false, reason:"⚠️ Bạn chưa nhập đáp án." };
+
+      if(isDegreeAnswer(ans)){
+        const uNum = extractFirstNumber(user);
+        const aNum = extractFirstNumber(ans);
+        if(uNum==null) return { ok:false, reason:"⚠️ Hãy nhập một số (ví dụ: 90 hoặc 90°)." };
+        const ok = isClose(uNum, aNum, 1);
+        return { ok, reason: ok ? "" : "❌ Chưa đúng (gợi ý: làm tròn đến độ)." };
+      }
+
+      const uNum = extractFirstNumber(user);
+      const aNum = extractFirstNumber(ans);
+      if(uNum!=null && aNum!=null){
+        const okNum = isClose(uNum, aNum, 0.01);
+        return { ok: okNum, reason: okNum ? "" : "❌ Chưa đúng (kiểm tra lại phép tính)." };
+      }
+
+      return { ok:false, reason:"❌ Chưa đúng." };
+    }
+
+    function renderNumeric(qObj){
+      const note = document.createElement("div");
+      note.className = "hint";
+      note.textContent = "Nhập đáp số (có thể dùng dấu phẩy hoặc dấu chấm; có/không đơn vị). Ví dụ: 0,30; 0.30 N; 90°";
+      els.dynamic.appendChild(note);
+
+      const row = document.createElement("div");
+      row.className = "submitRow";
+
+      const input = document.createElement("input");
+      input.className = "num";
+      input.placeholder = "Nhập đáp số...";
+      input.inputMode = "decimal";
+      input.autocomplete = "off";
+      input.spellcheck = false;
+      input.addEventListener("input", ()=>{
+        input.value = input.value.replace(/[^\d.,a-zA-Z°\s-]/g,"");
+      });
+
+      const submitBtn = document.createElement("button");
+      submitBtn.className = "btn";
+      submitBtn.textContent = "✅ Nộp";
+      submitBtn.onclick = ()=>{
+        if(!canAnswerNow()) return toast("⏳ Đang đọc câu hỏi...");
+        if(state.lock) return;
+
+        const v = input.value.trim();
+        const res = checkNumericAnswer(v, qObj.answer);
+
+        if(!res.ok){
+          if(res.reason) toast(res.reason);
+          playSound(audio.wrong);
+          return;
+        }
+
+        state.lock = true;
+        playSound(audio.correct);
+        state.score++;
+        els.scoreLabel.textContent = state.score;
+        toast("✅ Đúng! +1 điểm");
+
+        showExplain(qObj.answer, qObj.explain);
+      };
+
+      row.appendChild(input);
+      row.appendChild(submitBtn);
+      els.dynamic.appendChild(row);
+
+      renderMath(els.dynamic);
+    }
+
+    /***********************
+     * BUTTONS
+     ***********************/
+    els.startBtn.onclick = ()=>{ if(!state.started) startGame(); else toast("Game đang chạy rồi."); };
+    els.restartBtn.onclick = ()=>{ resetGame(); toast("↻ Đã đặt lại game."); };
+    els.skipReadBtn.onclick = ()=>{ if(!state.started) return; stopReading(); toast("⏩ Đã bỏ thời gian đọc."); };
+
+    els.soundBtn.onclick = ()=>{
+      audio.enabled = !audio.enabled;
+      els.soundBtn.textContent = audio.enabled ? "🔊 ON" : "🔇 OFF";
+      if(!audio.enabled) stopSound(audio.timer);
+    };
+
+    // init
+    resetGame();
+  </script>
+</body>
+</html>
